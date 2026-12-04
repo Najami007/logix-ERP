@@ -524,7 +524,6 @@ export class VoidSale2Component implements OnInit {
 
     });
 
-    console.log(this.voidDataList);
   }
 
   searchSpecialBarcode(barcode: any, qty: any) {

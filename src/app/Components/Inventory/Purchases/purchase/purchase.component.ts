@@ -9,9 +9,9 @@ import { environment } from 'src/environments/environment.development';
 
 import { Observable, retry } from 'rxjs';
 import Swal from 'sweetalert2';
-import { AddpartyComponent } from '../../../Company/party/addparty/addparty.component';
 import { PurchaseBillPrintComponent } from '../purchase-bill-print/purchase-bill-print.component';
 import { AddDocumentComponent } from 'src/app/Components/shared-components/add-document/add-document.component';
+import { PurchaseHistoryPrintComponent } from '../purchase-history-print/purchase-history-print.component';
 
 
 @Component({
@@ -24,6 +24,8 @@ export class PurchaseComponent implements OnInit {
 
   @ViewChild(PurchaseBillPrintComponent) billPrint: any;
   @ViewChild(AddDocumentComponent) AddDocument: any;
+  @ViewChild(PurchaseHistoryPrintComponent) historyBillPrint: any;
+
 
 
   @HostListener('document:visibilitychange', [])
@@ -1821,6 +1823,12 @@ export class PurchaseComponent implements OnInit {
 
     }
 
+  }
+
+
+
+  getPurchaseLastBills(item: any) {
+    this.historyBillPrint.printHistoryBill(item)
   }
 
 

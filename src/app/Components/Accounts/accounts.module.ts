@@ -9,13 +9,9 @@ import { MainComponent } from '../Layout/main/main.component';
 import { UpdateCoaComponent } from './coa/update-coa/update-coa.component';
 import { MaterialModule } from 'src/app/Shared/material/material.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { AppModule } from 'src/app/app.module';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { NotificationService } from 'src/app/Shared/service/notification.service';
-import { GlobalDataModule } from 'src/app/Shared/global-data/global-data.module';
-import { AppComponent } from 'src/app/app.component';
+
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ChartModule, HIGHCHARTS_MODULES } from 'angular-highcharts';
 import { BudgettingComponent } from './budgetting/budgetting.component';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';

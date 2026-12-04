@@ -39,6 +39,9 @@
             <button mat-fab class=" text-white bg-warning" accesskey="n" *ngIf="CommentCardFeature"
                 (click)="global.openBootstrapModal('#holdedBillModal',true)"><mat-icon> comment</mat-icon></button>
 
+            <button mat-fab class="text-white bg-warning" accesskey="c"
+                (click)="global.openBootstrapModal('#customerBill',true)"><mat-icon> receipt</mat-icon></button>
+
         </div>
 
         <div style="min-height: 400px;" class="p-2">
@@ -481,7 +484,8 @@
             <div class="modal-content " style="background-color: rgb(248, 247, 247);">
                 <div class="modal-body">
 
-                    <app-comment-card (saveEmitter)="global.closeBootstrapModal('#commentCardModal',true)"></app-comment-card>
+                    <app-comment-card
+                        (saveEmitter)="global.closeBootstrapModal('#commentCardModal',true)"></app-comment-card>
 
                     <!-- <app-comment-card-new></app-comment-card-new> -->
 
@@ -491,6 +495,255 @@
                     <button type="button" class="btnsave" (click)="saveComments()">Save</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!---------------------------------------------------------->
+
+
+
+
+    <!----------------Modal Window for Customer Bill List---------->
+
+
+
+    <div class="modal fade" id="customerBill" tabindex="-1" aria-labelledby="customerBillLabel">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-xl">
+            <div class="modal-content " style="background-color: rgb(248, 247, 247);">
+                <form method="post">
+                    <div class="modal-body">
+
+
+
+
+                        <div class="orders-container">
+
+                            <div class="orders-heading">
+                                <div>
+                                    <h3>Customer Orders</h3>
+                                    <small>{{customerOrderList.length}} Orders</small>
+                                </div>
+                            </div>
+
+                            <div class="order-list">
+
+                                <ng-container *ngFor="let item of customerOrderList; let i = index">
+
+                                    <!-- ORDER ROW -->
+                                    <div class="order-item">
+
+                                        <div class="order-main-row">
+
+                                            <!-- Order Number -->
+                                            <div class="order-number-section">
+                                                <span class="order-index">{{item.tableTitle}}</span>
+                                                <div>
+                                                    <strong>{{item.cusOrderNo}}</strong>
+                                                    <small>{{item.customerName}}</small>
+                                                    <small class="contact-text">
+                                                        {{item.contactNo}}
+                                                    </small>
+                                                </div>
+                                            </div>
+
+                                            <!-- Status -->
+                                            <div class="order-status">
+                                                <span class="status-badge" [ngClass]="{
+                                'pending': item.orderStatus === 'Pending',
+                                'completed': item.orderStatus !== 'Pending' && item.orderStatus !== 'Cancelled',
+                                'cancelled': item.orderStatus === 'Cancelled'
+                            }">
+                                                    {{item.orderStatus}}
+                                                </span>
+                                            </div>
+
+                                            <!-- Actions -->
+                                            <div class="order-actions">
+
+                                                <button type="button" class="action-icon view"
+                                                    (click)="toggleOrderDetail(item)" matTooltip="View Details">
+                                                    <mat-icon>
+                                                        {{expandedOrderNo === item.cusOrderNo ? 'expand_less' :
+                                                        'visibility'}}
+                                                    </mat-icon>
+                                                </button>
+
+
+
+                                                <button type="button" class="action-icon retrieve"
+                                                    (click)="retriveCustomerOrder(item)"
+                                                    *ngIf="item.orderStatus === 'Pending'" matTooltip="Retrieve Order">
+                                                    <mat-icon>add</mat-icon>
+                                                </button>
+
+                                                <button type="button" class="action-icon cancel"
+                                                    (click)="removeCustomerOrder(item)"
+                                                    *ngIf="item.orderStatus === 'Pending'" matTooltip="Cancel Order">
+                                                    <mat-icon>cancel</mat-icon>
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- EXPANDED PRODUCT DETAILS -->
+                                        <div class="order-details" *ngIf="expandedOrderNo === item.cusOrderNo">
+
+                                            <div class="details-heading">
+                                                <mat-icon>receipt_long</mat-icon>
+                                                <strong>Products in {{item.cusOrderNo}}</strong>
+                                            </div>
+
+                                            <div class="product-scroll">
+
+                                                <table class="product-table">
+
+                                                    <thead>
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>Product</th>
+                                                            <th>Qty</th>
+                                                            <!-- <th>Price</th>
+                                                            <th>Amount</th> -->
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody>
+
+                                                        <tr *ngFor="let product of customerOrderDetail; let j = index">
+                                                            <td>{{j + 1}}</td>
+                                                            <td class="product-name">
+                                                                {{product.recipeTitle}}
+                                                            </td>
+                                                            <td>{{product.quantity}}</td>
+                                                            <!-- <td>{{product.salePrice | number:'1.2-2'}}</td>
+                                                            <td class="fw-bold">
+                                                                {{product.salePrice * product.quantity | number:'1.2-2'}}
+                                                            </td> -->
+                                                        </tr>
+
+                                                        <tr *ngIf="!customerOrderDetail?.length">
+                                                            <td colspan="3" class="empty-detail">
+                                                                No products found
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+
+                                                </table>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </ng-container>
+
+                                <div class="empty-orders" *ngIf="!customerOrderList?.length">
+                                    <mat-icon>receipt_long</mat-icon>
+                                    <p>No customer orders available</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row g-2 customer-order-grid d-none">
+
+                            <div class="row g-2 g-md-3 customer-order-grid">
+
+
+                                <div class="row g-2 customer-order-grid">
+
+                                    <div class="col-6 col-sm-4 col-md-3 col-lg-2"
+                                        *ngFor="let item of customerOrderList">
+
+                                        <mat-card class="order-card" [ngClass]="{
+                'pending': item.orderStatus === 'Pending',
+                'completed': item.orderStatus !== 'Pending' && item.orderStatus !== 'Cancelled',
+                'cancelled': item.orderStatus === 'Cancelled'
+            }">
+
+                                            <div class="order-content">
+                                                <!-- Order Status -->
+                                                <span class="status-badge" [ngClass]="{
+                                                     'pending-status': item.orderStatus === 'Pending',
+                                                     'completed-status': item.orderStatus !== 'Pending' && item.orderStatus !== 'Cancelled',
+                                                     'cancelled-status': item.orderStatus === 'Cancelled'
+                                                         }">
+                                                    {{item.orderStatus}}
+                                                </span>
+
+
+                                                <div class="order-no">
+                                                    {{item.cusOrderNo}}
+                                                </div>
+
+                                                <div class="customer-name">
+                                                    {{item.customerName}}
+                                                </div>
+
+                                                <div class="contact-no">
+                                                    <mat-icon>call</mat-icon>
+                                                    <span>{{item.contactNo}}</span>
+                                                </div>
+
+
+                                            </div>
+
+                                            <!-- Action Buttons -->
+                                            <div class="order-actions">
+
+                                                <button mat-stroked-button type="button" class="action-btn open-btn"
+                                                    (click)="getCustomerOrderDetail(item)" matTooltip="Open Order">
+
+                                                    <mat-icon>visibility</mat-icon>
+                                                    <span>Open</span>
+
+                                                </button>
+
+                                                <button mat-stroked-button type="button" class="action-btn cancel-btn"
+                                                    *ngIf="item.orderStatus === 'Pending'"
+                                                    (click)="removeCustomerOrder(item)" matTooltip="Cancel Order">
+
+                                                    <mat-icon>cancel</mat-icon>
+                                                    <span>Cancel</span>
+
+                                                </button>
+
+                                                <!-- Retrieve Order -->
+                                                <button mat-stroked-button *ngIf="item.orderStatus === 'Pending'"
+                                                    type="button" class="action-btn retrieve-btn"
+                                                    (click)="getCustomerOrderDetail(item)" matTooltip="Retrieve Order">
+
+                                                    <mat-icon>restore</mat-icon>
+                                                    <span>Retrieve</span>
+
+                                                </button>
+
+                                            </div>
+
+                                        </mat-card>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    
+                    </div>
+
+                    <div class="modal-footer bg-mf-blue">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </form>
+
 
             </div>
         </div>

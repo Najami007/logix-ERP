@@ -143,7 +143,6 @@ export class InvAuditComponent implements OnInit {
   getProject() {
     this.http.get(environment.mainApi + 'cmp/getproject').subscribe(
       (Response: any) => {
-        console.log(Response, 'Project');
         this.projectList = Response;
       }
     )

@@ -130,9 +130,6 @@ export class VoiceRecorderComponent {
 
       this.audioBase64 = reader.result as string;
 
-      console.log("Base64 Audio");
-
-      console.log(this.audioBase64);
 
     };
 

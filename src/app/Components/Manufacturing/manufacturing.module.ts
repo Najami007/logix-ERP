@@ -8,7 +8,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from 'src/app/Shared/material/material.module';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { TextMaskModule } from 'angular2-text-mask';
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { ChartModule } from 'angular-highcharts';
@@ -134,7 +133,6 @@ export const manufacturingRoutes: Route[] = [
     ReactiveFormsModule,
     MaterialModule,
     NgxMatSelectSearchModule,
-    TextMaskModule,
     //Ng2SearchPipeModule,
     NgxMaterialTimepickerModule,
     ScrollingModule,

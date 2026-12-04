@@ -180,8 +180,6 @@ export class OrderDashboard2Component implements OnInit {
       this.pendingOrderGrouped = this.groupByOrder(this.PendingOrderList);
       this.deliveredOrderGrouped = this.groupByOrder(this.deliveredOrderList);
 
-      console.log(this.newOrderGrouped)
-
       if (this.newOrderList.length > prevCount) {
         this.beep();
       }

@@ -6,8 +6,6 @@ import { AuthGuard } from 'src/app/auth.guard';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { TextMaskModule } from 'angular2-text-mask';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { RacksComponent } from './Configurations/racks/racks.component';
 import { ProductComponent } from './product/product.component';
 import { PurchaseComponent } from './Purchases/purchase/purchase.component';
@@ -150,6 +148,7 @@ import { ExpiryItemReportComponent } from './InventoryReports/expiry-item-report
 import { MarqueeSaleComponent } from './Sale/marquee-sale/marquee-sale.component';
 import { MrqSaleBillPrintComponent } from './Sale/SaleComFiles/mrq-sale-bill-print/mrq-sale-bill-print.component';
 import { VoidSale2Component } from './Sale/void-sale2/void-sale2.component';
+import { PurchaseHistoryPrintComponent } from './Purchases/purchase-history-print/purchase-history-print.component';
 
 export const MY_DATE_FORMAT = {
   parse: {
@@ -403,6 +402,7 @@ export const inventoryRoutes: Route[] = [
     MarqueeSaleComponent,
     MrqSaleBillPrintComponent,
     VoidSale2Component,
+    PurchaseHistoryPrintComponent,
     
 
 
@@ -417,7 +417,6 @@ export const inventoryRoutes: Route[] = [
     ReactiveFormsModule,
     MaterialModule,
     NgxMatSelectSearchModule,
-    TextMaskModule,
     //Ng2SearchPipeModule,
     NgxMaterialTimepickerModule,
     ScrollingModule,

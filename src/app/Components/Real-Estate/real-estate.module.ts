@@ -13,7 +13,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ChartModule } from 'angular-highcharts';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { TextMaskModule } from 'angular2-text-mask';
 import { PipesModule } from 'src/app/Shared/pipes/pipes.module';
 import { AuthGuard } from 'src/app/auth.guard';
 import { AddReservationComponent } from './reservation/add-reservation/add-reservation.component';
@@ -65,7 +64,6 @@ export const realEstateRoutes: Route[] = [
     MatFormFieldModule,
     ChartModule,
     NgxMatSelectSearchModule,
-    TextMaskModule,
     PipesModule,
     NgImageSliderModule
   

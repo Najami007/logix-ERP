@@ -105,8 +105,6 @@ export const miningRoutes: Route[] = [
     ReactiveFormsModule,
     MaterialModule,
     NgxMatSelectSearchModule,
-    // TextMaskModule,
-    //Ng2SearchPipeModule,
     NgxMaterialTimepickerModule,
     ChartModule,
     PipesModule,

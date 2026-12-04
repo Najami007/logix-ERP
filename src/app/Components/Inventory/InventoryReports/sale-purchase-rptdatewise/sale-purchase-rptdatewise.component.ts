@@ -245,7 +245,6 @@ export class SalePurchaseRptdatewiseComponent implements OnInit {
 
       this.http.get(url).subscribe(
         (Response: any) => {
-          console.log(Response);
           this.reset();
           if (Response == null) {
             this.global.popupAlert('Null Returned!');

@@ -7,11 +7,9 @@ import { Route, RouterModule } from '@angular/router';
 import { AuthGuard } from 'src/app/auth.guard';
 import { MaterialModule } from 'src/app/Shared/material/material.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ChartModule } from 'angular-highcharts';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { TextMaskModule } from 'angular2-text-mask';
 import { PipesModule } from 'src/app/Shared/pipes/pipes.module';
 
 
@@ -44,7 +42,6 @@ export const hrmsRoutes: Route[] = [
     MatFormFieldModule,
     ChartModule,
     NgxMatSelectSearchModule,
-    TextMaskModule,
     PipesModule
   ]
 })

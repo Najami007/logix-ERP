@@ -109,4 +109,16 @@ export class TableComponent implements OnInit {
     })
   }
 
+
+
+  copyToClipboard(item: any): void {
+
+    navigator.clipboard.writeText(`192.168.20.100:8006/?tid=${item.tableID}`).then(() => {
+        console.log('Text copied successfully!');
+    }).catch(error => {
+        console.error('Unable to copy text:', error);
+    });
+
+}
+
 }

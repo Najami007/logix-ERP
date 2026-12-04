@@ -518,7 +518,6 @@ export class VehicleIssuanceComponent implements OnInit {
     this.getBillDetail(item.invBillNo).subscribe(
       {
         next: (Response: any) => {
-          // console.log(Response, 'Issueance Detail')
           this.tableDataList = Response.map((e: any) => {
             e.productID = e.productID;
             e.productTitle = e.productTitle;

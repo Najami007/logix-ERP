@@ -259,8 +259,6 @@ export class CommentCardNewComponent {
 
       this.audioBase64 = result.split(',')[1];
 
-      console.log(this.audioBase64);
-
     };
 
   }

@@ -1476,12 +1476,10 @@ export class WholeSaleComponent implements OnInit {
       return;
     }
 
-    console.log(postData)
 
     if (this.isProcessing == true) return;
     this.isProcessing = true;
     this.app.startLoaderDark();
-    console.log(postData);
     this.http.post(environment.mainApi + this.global.inventoryLink + 'InsertCashAndCarrySale', postData).subscribe(
       (Response: any) => {
         if (Response.msg == 'Data Saved Successfully' || Response.msg == 'Data Updated Successfully') {

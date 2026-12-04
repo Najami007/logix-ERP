@@ -18,8 +18,8 @@
              <tbody class="">
                  <tr style="display: inline-flex; " class="cursorPointer "
                      *ngFor="let item of tableList | filter:tableSearch.value ">
-                     <mat-card class="btblbtn justify-content-around">
-                         <span>{{item.tableTitle}}</span>
+                     <mat-card class="btblbtn justify-content-around" >
+                         <span (click)="copyToClipboard(item)">{{item.tableTitle}}</span>
                         <div class="d-flex  justify-content-around">
                          <span class="text-success" ><button mat-icon-button (click)="editTable(item)"><mat-icon>edit</mat-icon></button></span>
                          <span class="text-danger"><button mat-icon-button (click)="delete(item)"><mat-icon>delete</mat-icon></button></span>

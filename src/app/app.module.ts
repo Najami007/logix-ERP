@@ -8,8 +8,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 
 import { ToastrModule } from 'ngx-toastr';
-// import { FilterPipe } from './Shared/pipes/filter.pipe';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { LoginComponent } from './login/login.component';
 
 import { Subject } from 'rxjs/internal/Subject';
@@ -87,7 +85,6 @@ import { SideNavigationBar2Component } from './Components/Layout/side-navigation
     ReactiveFormsModule,
     AppRoutingModule,
     ToastrModule.forRoot(), 
-    Ng2SearchPipeModule,
     GlobalDataModule,
     HttpClientModule,
     NgCircleProgressModule.forRoot({

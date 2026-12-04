@@ -553,6 +553,8 @@
                             <td class="text-end">{{(item.billTotal + item.overHeadAmount) | number:'1.0-0'}}</td>
                             <td>{{item.entryUser}}</td>
                             <td class="text-center cursorPointer">
+                                 <mat-icon  class="text-dark"
+                                    (click)="getPurchaseLastBills(item)">receipt</mat-icon>
                                 <mat-icon *ngIf="crudList.r && item.invType !== 'PO'" class="text-primary"
                                     (click)="printBill(item)">print</mat-icon>
                                 <mat-icon data-bs-dismiss="modal" *ngIf=" item.invType == 'PO' && !item.refPoNoStatus"
@@ -684,3 +686,4 @@
 <!----------- Print Area For Bill Print --------------------->
 
 <app-purchase-bill-print></app-purchase-bill-print>
+<app-purchase-history-print></app-purchase-history-print>

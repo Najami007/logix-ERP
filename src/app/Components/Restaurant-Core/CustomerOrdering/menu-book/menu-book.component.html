@@ -1,0 +1,411 @@
+<div class="menu-book">
+
+  <!-- HEADER -->
+  <div class="menu-header">
+    <div>
+      <h2>Our Menu</h2>
+      <p>Discover delicious food prepared just for you.</p>
+    </div>
+
+    <button
+      type="button"
+      class="cart-button"
+      (click)="openCart()">
+
+      <i class="bi bi-bag"></i>
+      <span>My Cart</span>
+
+      <span class="cart-count" *ngIf="cartCount > 0">
+        {{ cartCount }}
+      </span>
+    </button>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="menu-search">
+    <i class="bi bi-search"></i>
+
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search your favourite food..." />
+
+    <button
+      type="button"
+      *ngIf="searchText"
+      (click)="searchText = ''">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- CATEGORY LIST -->
+  <div class="category-section">
+
+    <button
+      type="button"
+      class="category-button"
+      *ngFor="let category of categoriesList"
+      [class.active]="selectedCategory == category.recipeCatID"
+      (click)="selectCategory(category)">
+
+      {{ category.recipeCatTitle }}
+
+    </button>
+
+  </div>
+
+  <!-- MENU ITEMS -->
+  <div class="menu-content">
+
+    <div class="menu-section-heading">
+      <div>
+        <h3>Explore Our Food</h3>
+        <p>Choose your favourite items</p>
+      </div>
+
+      <span class="items-count">
+        {{ filteredRecipes.length }} Items
+      </span>
+    </div>
+
+    <div class="menu-grid">
+
+      <div
+        class="menu-item-card"
+        *ngFor="let item of filteredRecipes">
+
+        <!-- IMAGE -->
+        <div class="menu-item-image">
+
+          <img
+            [src]="getRecipeImage(item)"
+            [alt]="getRecipeTitle(item)"
+            (error)="$any($event.target).src='assets/images/no-image.png'" />
+
+          <span
+            class="added-label"
+            *ngIf="getCartQuantity(item) > 0">
+            Added to Cart
+          </span>
+
+        </div>
+
+        <!-- DETAILS -->
+        <div class="menu-item-details">
+
+          <h4>{{ getRecipeTitle(item) }}</h4>
+
+          <p class="menu-description">
+            {{ getRecipeDescription(item) }}
+          </p>
+
+          <div class="menu-item-footer">
+
+            <div class="price">
+              Rs. {{ formatPrice(getRecipePrice(item)) }}
+            </div>
+
+            <!-- ADD TO CART -->
+            <button
+              type="button"
+              class="add-cart-button"
+              *ngIf="getCartQuantity(item) === 0"
+              (click)="addToCart(item)">
+
+              <i class="bi bi-plus-lg"></i>
+              Add
+            </button>
+
+            <!-- QUANTITY CONTROLS -->
+            <div
+              class="quantity-control"
+              *ngIf="getCartQuantity(item) > 0">
+
+              <button
+                type="button"
+                (click)="decreaseItemQty(item)">
+                <i class="bi bi-dash"></i>
+              </button>
+
+              <span>{{ getCartQuantity(item) }}</span>
+
+              <button
+                type="button"
+                (click)="increaseItemQty(item)">
+                <i class="bi bi-plus"></i>
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY MENU -->
+    <div
+      class="empty-menu"
+      *ngIf="filteredRecipes.length === 0">
+
+      <i class="bi bi-emoji-frown"></i>
+
+      <h4>No items found</h4>
+
+      <p>Try another category or search term.</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- CART OVERLAY -->
+<div
+  class="cart-overlay"
+  *ngIf="showCart"
+  (click)="closeCart()">
+
+  <div
+    class="cart-drawer"
+    (click)="$event.stopPropagation()">
+
+    <!-- CART HEADER -->
+    <div class="cart-header">
+
+      <div>
+        <h3 *ngIf="!showCheckout">Your Cart</h3>
+        <h3 *ngIf="showCheckout">Checkout</h3>
+
+        <p *ngIf="!showCheckout">
+          {{ cartCount }} items in your cart
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="close-cart"
+        (click)="closeCart()">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+
+    <!-- CART ITEMS -->
+    <div class="cart-body" *ngIf="!showCheckout">
+
+      <div
+        class="empty-cart"
+        *ngIf="cartList.length === 0">
+
+        <i class="bi bi-bag-x"></i>
+
+        <h4>Your cart is empty</h4>
+
+        <p>Add some delicious items from our menu.</p>
+
+        <button
+          type="button"
+          (click)="closeCart()">
+          Explore Menu
+        </button>
+
+      </div>
+
+
+      <div
+        class="cart-item"
+        *ngFor="let item of cartList">
+
+        <img
+          [src]="item.recipeImage"
+          [alt]="item.recipeTitle"
+          (error)="$any($event.target).src='assets/images/no-image.png'" />
+
+        <div class="cart-item-info">
+
+          <h4>{{ item.recipeTitle }}</h4>
+
+          <p>
+            Rs. {{ formatPrice(item.salePrice) }}
+          </p>
+
+          <div class="quantity-control">
+
+            <button
+              type="button"
+              (click)="decreaseQty(item)">
+              <i class="bi bi-dash"></i>
+            </button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button
+              type="button"
+              (click)="increaseQty(item)">
+              <i class="bi bi-plus"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="cart-item-right">
+
+          <strong>
+            Rs. {{ formatPrice(getItemTotal(item)) }}
+          </strong>
+
+          <button
+            type="button"
+            class="remove-item"
+            (click)="removeFromCart(item)">
+
+            <i class="bi bi-trash"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CART FOOTER -->
+    <div
+      class="cart-footer"
+      *ngIf="!showCheckout && cartList.length > 0">
+
+      <div class="total-row">
+        <span>Total Items</span>
+        <strong>{{ cartCount }}</strong>
+      </div>
+
+      <div class="total-row grand-total">
+        <span>Total Amount</span>
+
+        <strong>
+          Rs. {{ formatPrice(cartTotal) }}
+        </strong>
+      </div>
+
+      <button
+        type="button"
+        class="checkout-button"
+        (click)="proceedToCheckout()">
+
+        Proceed to Checkout
+        <i class="bi bi-arrow-right"></i>
+
+      </button>
+
+      <button
+        type="button"
+        class="clear-cart-button"
+        (click)="clearCart()">
+
+        Clear Cart
+
+      </button>
+
+    </div>
+
+
+    <!-- CHECKOUT FORM -->
+    <div class="checkout-body" *ngIf="showCheckout">
+
+      <button
+        type="button"
+        class="back-cart-button"
+        (click)="backToCart()">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Cart
+
+      </button>
+
+      <div class="checkout-field">
+
+        <label>Customer Name *</label>
+
+        <input
+          type="text"
+          [(ngModel)]="customerName"
+          placeholder="Enter your name" />
+
+      </div>
+
+      <div class="checkout-field">
+
+        <label>Phone Number *</label>
+
+        <input
+          type="tel"
+          [(ngModel)]="customerPhone"
+          placeholder="Enter your phone number" />
+
+      </div>
+
+      <div class="checkout-field">
+
+        <label>Delivery Address</label>
+
+        <textarea
+          [(ngModel)]="customerAddress"
+          rows="3"
+          placeholder="Enter your delivery address">
+        </textarea>
+
+      </div>
+
+      <div class="checkout-field">
+
+        <label>Order Notes</label>
+
+        <textarea
+          [(ngModel)]="orderNotes"
+          rows="3"
+          placeholder="Any special instructions?">
+        </textarea>
+
+      </div>
+
+      <div class="checkout-summary">
+
+        <div class="total-row">
+          <span>Total Items</span>
+          <strong>{{ cartCount }}</strong>
+        </div>
+
+        <div class="total-row grand-total">
+          <span>Payable Amount</span>
+
+          <strong>
+            Rs. {{ formatPrice(cartTotal) }}
+          </strong>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="checkout-button"
+        (click)="placeOrder()">
+
+        Confirm Order
+        <i class="bi bi-check-circle"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

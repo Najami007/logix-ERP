@@ -4,11 +4,9 @@ import { Route, RouterModule } from '@angular/router';
 import { AuthGuard } from 'src/app/auth.guard';
 import { MaterialModule } from 'src/app/Shared/material/material.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ChartModule } from 'angular-highcharts';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { TextMaskModule } from 'angular2-text-mask';
 import { MenuComponent } from './menu/menu.component';
 import { RecipeComponent } from './recipe/recipe.component';
 import { AddMenuComponent } from './menu/add-menu/add-menu.component';
@@ -50,7 +48,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 
 
 
-import { DateAdapter, MAT_DATE_LOCALE , MAT_DATE_FORMATS } from '@angular/material/core';
+import { DateAdapter, MAT_DATE_LOCALE, MAT_DATE_FORMATS } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { SaleHoldedBillComponent } from './Sales/SaleCommonComponent/sale-holded-bill/sale-holded-bill.component';
 import { CommentCardComponent } from './Sales/SaleCommonComponent/comment-card/comment-card.component';
@@ -60,8 +58,9 @@ import { VoiceRecorderComponent } from './Sales/SaleCommonComponent/voice-record
 import { CommentCardNewComponent } from './Sales/SaleCommonComponent/comment-card-new/comment-card-new.component';
 import { OrderDashboard2Component } from './order-dashboard2/order-dashboard2.component';
 import { Sale3Component } from './Sales/sale3/sale3.component';
+import { MenuBookComponent } from './CustomerOrdering/menu-book/menu-book.component';
 
-export const MY_DATE_FORMAT  = {
+export const MY_DATE_FORMAT = {
   parse: {
     dateInput: 'DD/MM/YYYY',
   },
@@ -81,31 +80,32 @@ export const MY_DATE_FORMAT  = {
 
 export const restCore: Route[] = [
 
-  {path:'sale', component:Sale1Component,data: { title: 'Sale' }, canActivate:[AuthGuard] },
-  {path:'sale2', component:Sale2Component,data: { title: 'Sale II' }, canActivate:[AuthGuard] },
-  {path:'tbl', component:TableComponent,data: { title: 'Add Table' }, canActivate:[AuthGuard] },
-  {path:'rcp', component:RecipeComponent,data: { title: 'Recipe' }, canActivate:[AuthGuard] },
-  {path:'recCat', component:RecipeCategoryComponent,data: { title: 'Recipe Category' }, canActivate:[AuthGuard] },
-  {path:'ckar', component:CookingareaComponent,data: { title: 'Cooking Area' }, canActivate:[AuthGuard] },
-  {path:'ordrdb', component:OrderDashboard2Component,data: { title: 'Ord Dashboard' }, canActivate:[AuthGuard] },
-  {path:'slrpt', component:SaleReportComponent,data: { title: 'Sale Rpt Datewise' }, canActivate:[AuthGuard] },
-  {path:'srptrw', component:SaleRptRecipewiseComponent,data: { title: 'Sale Rpt Recipewise' }, canActivate:[AuthGuard] },
-  {path:'srptcw', component:SaleRptRecipeCatwiseComponent,data: { title: 'Sale Rpt Categorywise' }, canActivate:[AuthGuard] },
-  {path:'srpttw', component:SaleRptTablewiseComponent,data: { title: 'Sale Rpt Tablewise' }, canActivate:[AuthGuard] },
-  {path:'srptotw', component:SaleRptOrderTypewiseComponent,data: { title: 'Sale Rpt Orderwise' }, canActivate:[AuthGuard] },
-  {path:'srptptw', component:SaleRptPaymentTypewiseComponent,data: { title: 'Sale Rpt Pay Typewise' }, canActivate:[AuthGuard] },
-  {path:'restdsbrd', component:RestDashboardComponent,data: { title: 'Dashboard' }, canActivate:[AuthGuard] },
-  {path:'tbsale', component:TableSale2Component,data: { title: 'Tablet Sale' }, canActivate:[AuthGuard] },
-  {path:'lorecp', component:RecipeListComponent,data: { title: 'Recipe List' }, canActivate:[AuthGuard] },
-  {path:'vrpt', component:VoidReportComponent,data: { title: 'Void Rpt' }, canActivate:[AuthGuard] },
-  
-  {path:'conrpt', component:ConsumptionReportComponent,data: { title: 'Consumption Rpt' }, canActivate:[AuthGuard] },
-  {path:'snd', component:AddSoundComponent,data: { title: 'Snd' }, },
-  {path: 'ccrpt',component: CashierClosingRptComponent,data: { title: 'Cashier Closing' },canActivate: [AuthGuard]},
-  
+  { path: 'sale', component: Sale1Component, data: { title: 'Sale' }, canActivate: [AuthGuard] },
+  { path: 'sale2', component: Sale2Component, data: { title: 'Sale II' }, canActivate: [AuthGuard] },
+  { path: 'tbl', component: TableComponent, data: { title: 'Add Table' }, canActivate: [AuthGuard] },
+  { path: 'rcp', component: RecipeComponent, data: { title: 'Recipe' }, canActivate: [AuthGuard] },
+  { path: 'recCat', component: RecipeCategoryComponent, data: { title: 'Recipe Category' }, canActivate: [AuthGuard] },
+  { path: 'ckar', component: CookingareaComponent, data: { title: 'Cooking Area' }, canActivate: [AuthGuard] },
+  { path: 'ordrdb', component: OrderDashboard2Component, data: { title: 'Ord Dashboard' }, canActivate: [AuthGuard] },
+  { path: 'slrpt', component: SaleReportComponent, data: { title: 'Sale Rpt Datewise' }, canActivate: [AuthGuard] },
+  { path: 'srptrw', component: SaleRptRecipewiseComponent, data: { title: 'Sale Rpt Recipewise' }, canActivate: [AuthGuard] },
+  { path: 'srptcw', component: SaleRptRecipeCatwiseComponent, data: { title: 'Sale Rpt Categorywise' }, canActivate: [AuthGuard] },
+  { path: 'srpttw', component: SaleRptTablewiseComponent, data: { title: 'Sale Rpt Tablewise' }, canActivate: [AuthGuard] },
+  { path: 'srptotw', component: SaleRptOrderTypewiseComponent, data: { title: 'Sale Rpt Orderwise' }, canActivate: [AuthGuard] },
+  { path: 'srptptw', component: SaleRptPaymentTypewiseComponent, data: { title: 'Sale Rpt Pay Typewise' }, canActivate: [AuthGuard] },
+  { path: 'restdsbrd', component: RestDashboardComponent, data: { title: 'Dashboard' }, canActivate: [AuthGuard] },
+  { path: 'tbsale', component: TableSale2Component, data: { title: 'Tablet Sale' }, canActivate: [AuthGuard] },
+  { path: 'lorecp', component: RecipeListComponent, data: { title: 'Recipe List' }, canActivate: [AuthGuard] },
+  { path: 'vrpt', component: VoidReportComponent, data: { title: 'Void Rpt' }, canActivate: [AuthGuard] },
 
-  
-  {path:'**', redirectTo:'home',pathMatch:'full'}
+  { path: 'conrpt', component: ConsumptionReportComponent, data: { title: 'Consumption Rpt' }, canActivate: [AuthGuard] },
+  { path: 'snd', component: AddSoundComponent, data: { title: 'Snd' }, },
+  { path: 'ccrpt', component: CashierClosingRptComponent, data: { title: 'Cashier Closing' }, canActivate: [AuthGuard] },
+
+  { path: 'menuBook', component: MenuBookComponent, data: { title: 'Menu Book' }, canActivate: [AuthGuard] },
+
+
+  { path: '**', redirectTo: 'home', pathMatch: 'full' }
 
 
 ];
@@ -122,7 +122,7 @@ export const restCore: Route[] = [
     AddrecipeCategoryComponent,
     TableComponent,
     AddtableComponent,
-    
+
     MapWHProductComponent,
     CookingareaComponent,
     AddAreaComponent,
@@ -134,7 +134,7 @@ export const restCore: Route[] = [
     SaleRptRecipeCatwiseComponent,
     SaleRptPaymentTypewiseComponent,
     SaleBillDetailComponent,
-   
+
     RestDashboardComponent,
     TabletSaleComponent,
     RecipeListComponent,
@@ -155,11 +155,12 @@ export const restCore: Route[] = [
     CommentCardNewComponent,
     OrderDashboard2Component,
     Sale3Component,
-   
-    
-   
-   
-    
+    MenuBookComponent,
+
+
+
+
+
 
   ],
   imports: [
@@ -172,7 +173,6 @@ export const restCore: Route[] = [
     MatFormFieldModule,
     ChartModule,
     NgxMatSelectSearchModule,
-    TextMaskModule,
     NgxMaterialTimepickerModule,
     PipesModule,
     NgSelectModule,
@@ -183,9 +183,9 @@ export const restCore: Route[] = [
     RouterModule,
   ],
   providers: [
-      { provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE] },
-      { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMAT },
-    ]
-  
+    { provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE] },
+    { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMAT },
+  ]
+
 })
 export class RestaurantCoreModule { }

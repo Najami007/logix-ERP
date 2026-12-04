@@ -141,7 +141,6 @@ export class CreateProductComponent implements OnInit {
     this.http.get(environment.mainApi + this.global.miningLink + 'GetMiningProductionItem').subscribe(
       {
         next: (Response: any) => {
-          console.log(Response);
           this.productsList = Response;
         },
         error: (error) => {
@@ -241,7 +240,6 @@ export class CreateProductComponent implements OnInit {
 
    
     var url = `${environment.mainApi + this.global.miningLink + insertType}`;
-       console.log(payload,url);
     this.app.startLoaderDark();
     this.http.post(url, payload).subscribe(
       {

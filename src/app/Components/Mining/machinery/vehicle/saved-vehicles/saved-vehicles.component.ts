@@ -119,8 +119,6 @@ export class SavedVehiclesComponent implements OnInit {
 
 
     confirmAcitve(vehicle: any): void {
-
-      console.log(vehicle);
       
     var payLoad = {
       VehicleID: vehicle.vehicleID,

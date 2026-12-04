@@ -8,8 +8,8 @@
 
         <!--------------------- Company Detail Section Start------------------ -->
         <div class="text-center d-flex flex-column ">
-            <span class="d-flex justify-content-center"> <img *ngIf="companyLogo && showCompanyLogo" [src]="companyLogo" [height]="logoHeight"
-                    [width]="logoWidth"></span>
+            <span class="d-flex justify-content-center"> <img *ngIf="companyLogo && showCompanyLogo" [src]="companyLogo"
+                    [height]="logoHeight" [width]="logoWidth"></span>
             <span class="text-uppercase fw-bold" style="font-size:18px;" *ngIf="showCompanyName">{{companyName}}</span>
             <span class="fs-11 text-uppercase fw-bold" *ngIf="companyAddress != '-'">{{companyAddress}}</span>
             <span *ngIf="CompanyMobile != '-'" class="fs-11 fw-bold">{{CompanyMobile}}</span>
@@ -55,7 +55,7 @@
                     <th class="fs-12">Bill To:-</th>
                     <td class="ms-2 fs-11 fw-bold">{{tmpCustomerName}}</td>
                 </tr>
-                  <tr>
+                <tr>
                     <th class="fs-12">Vehicle:-</th>
                     <td class="ms-2 fs-11 fw-bold">{{tmpVehicleDetail}}</td>
                 </tr>
@@ -104,17 +104,24 @@
 
                 <div class="row w-75">
                     <label class="fw-bold text-end">Total</label>
-                    <label class="fw-bold text-end">labour Charges</label>
-                    <label class="fw-bold text-end">Shipping Charges</label>
-                    <label class="fw-bold text-end">Discount</label>
+                    <label class="fw-bold text-end" *ngIf="myLabourCharges > 0">labour Charges</label>
+                    <label class="fw-bold text-end" *ngIf="myTransportCharges > 0">Shipping Charges</label>
+                    <label class="fw-bold text-end" *ngIf="myRoyaltyCharges > 0">Royalty Charges</label>
+                    <label class="fw-bold text-end" *ngIf="myLeaseCharges > 0">Lease Charges</label>
+                    <label class="fw-bold text-end" *ngIf="myExciseCharges > 0">Excise Charges</label>
+                    <label class="fw-bold text-end" *ngIf="myBillDiscount > 0">Discount</label>
                     <label class="fw-bold text-end">Net Total</label>
                 </div>
                 <div class="row w-25">
-                    <label class="fw-bold text-end">{{myBillTotal - myLabourCharges - myTransportCharges |number:'1.0-2'}}</label>
-                      <label class="fw-bold text-end">{{myLabourCharges |number:'1.0-2'}}</label>
-                    <label class="fw-bold text-end">{{myTransportCharges |number:'1.0-2'}}</label>
-                    <label class="fw-bold text-end">{{myBillDiscount|number:'1.0-2'}}</label>
-                    <label class="fw-bold text-end">{{myNetTotal|number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end">{{myBillTotal - myLabourCharges - myTransportCharges
+                        |number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" *ngIf="myLabourCharges > 0">{{myLabourCharges |number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" *ngIf="myTransportCharges > 0">{{myTransportCharges |number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" *ngIf="myRoyaltyCharges > 0">{{myRoyaltyCharges |number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" *ngIf="myLeaseCharges > 0">{{myLeaseCharges |number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" *ngIf="myExciseCharges > 0">{{myExciseCharges |number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" *ngIf="myBillDiscount > 0">{{myBillDiscount|number:'1.0-2'}}</label>
+                    <label class="fw-bold text-end" >{{myNetTotal|number:'1.0-2'}}</label>
                 </div>
 
             </div>

@@ -4,12 +4,9 @@ import { CompanyProfileComponent } from './company-profile/company-profile.compo
 import { Route, RouterModule } from '@angular/router';
 import { MaterialModule } from 'src/app/Shared/material/material.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { GlobalDataModule } from 'src/app/Shared/global-data/global-data.module';
 import { ChartModule } from 'angular-highcharts';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { TextMaskModule } from 'angular2-text-mask';
 import { PartnersComponent } from './partners/partners.component';
 import { CityComponent } from './settings/city/city.component';
 import { SettingsComponent } from './settings/settings.component';
@@ -122,7 +119,6 @@ export const companyRoutes: Route[] = [
     MatFormFieldModule,
     ChartModule,
     NgxMatSelectSearchModule,
-    TextMaskModule,
     PipesModule,
     DirectivesModule
 

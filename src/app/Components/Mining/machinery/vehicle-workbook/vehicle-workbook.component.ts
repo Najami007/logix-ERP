@@ -213,8 +213,6 @@ export class VehicleWorkbookComponent implements OnInit {
 
     var url = `${environment.mainApi + this.global.miningLink}${insertType}`;
 
-    console.log(url, payload);
-
     this.http.post(url, payload).subscribe(
       {
         next: (Response: any) => {
@@ -257,8 +255,6 @@ export class VehicleWorkbookComponent implements OnInit {
     this.model.workingHour = item.workingHour;
     this.model.description = item.description;
     this.selectedTab = 0;
-
-    console.log(this.model);
 
   }
 
@@ -311,7 +307,6 @@ export class VehicleWorkbookComponent implements OnInit {
     this.http.get(url).subscribe(
       {
         next: (Response: any) => {
-          console.log(Response);
           this.tmpWorkBookList = Response;
           this.workBookList = Response;
         }

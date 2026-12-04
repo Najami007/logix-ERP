@@ -66,7 +66,7 @@
                 <mat-form-field class="w-100 matSmall" appearance="outline">
                     <mat-label>Party CNIC</mat-label>
                     <input [(ngModel)]="partyCNIC" (keydown)="global.handleNumKeysandMinut($event)"
-                        [textMask]="{mask:cnicMask}" maxlength="15" matInput type="text">
+                        maxlength="15" matInput type="text">
                     <mat-hint>{{partyCNIC.length}} / 15</mat-hint>
                 </mat-form-field>
             </div>
@@ -82,7 +82,7 @@
                 <mat-form-field class="w-100 matSmall" appearance="outline">
                     <mat-label>Mobile no.</mat-label>
                     <input [(ngModel)]="partyMobileno" maxlength="12" (keydown)="global.handleNumKeysandMinut($event)"
-                        [textMask]="{mask:mobileMask}" matInput type="text">
+                         matInput type="text">
                     <mat-hint>{{partyMobileno.length}} / 12</mat-hint>
                 </mat-form-field>
 
@@ -93,7 +93,7 @@
                 <mat-form-field class="w-100 matSmall" appearance="outline" >
                     <mat-label>Telephone no.</mat-label>
                     <input [(ngModel)]="partyTelephoneno" maxlength="11"
-                        (keydown)="global.handleNumKeysandMinut($event)" [textMask]="{mask:telephoneMask}" matInput
+                        (keydown)="global.handleNumKeysandMinut($event)"  matInput
                         type="text">
                     <mat-hint>{{partyTelephoneno.length}} / 11</mat-hint>
                 </mat-form-field>
@@ -207,6 +207,9 @@
                             <mat-option value="Customer">Customer</mat-option>
                             <mat-option value="Supplier">Supplier</mat-option>
                             <mat-option value="Employee">Employee</mat-option>
+                            <mat-option value="Contractor">Contractor</mat-option>
+                            
+
 
                         </mat-select>
                     </mat-form-field>

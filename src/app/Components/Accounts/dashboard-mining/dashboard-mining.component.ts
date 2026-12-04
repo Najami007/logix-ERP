@@ -31,13 +31,9 @@ export class DashboardMiningComponent implements OnInit {
   readonly http = inject(HttpClient);
   today: Date = new Date();
 
-  toDate: Date = new Date();
+  toDate: Date = new Date(this.today.getFullYear(), this.today.getMonth() + 1, 0);
 
-  fromDate: Date = (() => {
-    const date = new Date();
-    date.setDate(date.getDate() - 30);
-    return date;
-  })();
+  fromDate: Date = new Date(this.today.getFullYear(), this.today.getMonth(), 1);
 
 
   dataList1: any = [];
@@ -52,7 +48,6 @@ export class DashboardMiningComponent implements OnInit {
     this.http.get(url).subscribe(
       {
         next: (Response: any) => {
-          console.log(Response);
           // this.dataList = Object.keys(Response[0]).map(key => ({
           //   Title: key.replace(/([A-Z])/g, ' $1')
           //     .replace(/^./, str => str.toUpperCase()),

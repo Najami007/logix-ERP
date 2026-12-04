@@ -25,7 +25,7 @@ export interface SaleInvoice {
   invoiceDate: any;
   partyID: number | null;
   vehicleDetail: string;
-  cusVehID:number;
+  cusVehID: number;
 
   remarks: string;
   deliveryDate: any;
@@ -34,6 +34,9 @@ export interface SaleInvoice {
   deliveryAddress: string;
   transportCharges: number;
   labourCharges: number;
+  royaltyCharges: number,
+  leaseCharges: number,
+  exciseCharges: number,
   transportPartyID: number | null;
   productDetail: any[];
   paymentType: string;
@@ -51,7 +54,7 @@ export interface SaleInvoice {
 export class MiningSaleComponent implements OnInit {
 
   @ViewChild(PrintMinigBillComponent) invoicePrint!: PrintMinigBillComponent;
-   @ViewChild(PrintBillTokenComponent) tokenPrint!: PrintBillTokenComponent; 
+  @ViewChild(PrintBillTokenComponent) tokenPrint!: PrintBillTokenComponent;
 
   ngOnInit(): void {
     this.global.setHeaderTitle('Mining Sale');
@@ -61,9 +64,12 @@ export class MiningSaleComponent implements OnInit {
     this.getBankList();
     this.getSavedInvoices();
     this.getCustomerVehicleList();
+
+    this.getConstantValues();
+
   }
 
-  
+
 
 
 
@@ -83,8 +89,8 @@ export class MiningSaleComponent implements OnInit {
   // -------------------------------------------------------
 
 
-  customerVehicleList:any = [];
-  
+  customerVehicleList: any = [];
+
   getCustomerVehicleList() {
     var url = `${environment.mainApi + this.global.miningLink}GetCusVehicle`;
     this.http.get(url).subscribe(
@@ -99,13 +105,12 @@ export class MiningSaleComponent implements OnInit {
     )
   }
 
-  tmpVehCapacity:any = '';
-  onVehicleSelection(){
-  
-    var selectedVehicle = this.customerVehicleList.filter((e:any)=> e.cusVehID == this.model.cusVehID)[0];
+  tmpVehCapacity: any = '';
+  onVehicleSelection() {
+
+    var selectedVehicle = this.customerVehicleList.filter((e: any) => e.cusVehID == this.model.cusVehID)[0];
     this.tmpVehCapacity = selectedVehicle.cusVehCapacity;
-    this.model.vehicleDetail = `${selectedVehicle.cusVehName} ${selectedVehicle.cusVehNo}` ;
-    console.log(this.model);
+    this.model.vehicleDetail = `${selectedVehicle.cusVehName} ${selectedVehicle.cusVehNo}`;
   }
 
 
@@ -129,8 +134,7 @@ export class MiningSaleComponent implements OnInit {
     this.http.get(environment.mainApi + this.global.miningLink + 'GetMiningProductionItem').subscribe(
       {
         next: (Response: any) => {
-          console.log(Response);
-          this.menuItems = Response.filter((e:any)=> e.activeStatus);
+          this.menuItems = Response.filter((e: any) => e.activeStatus);
         },
         error: (error) => {
           console.log(error);
@@ -189,6 +193,9 @@ export class MiningSaleComponent implements OnInit {
   invoices: SaleInvoice[] = [];
   editIndex = -1;
   invoiceCounter = 1;
+  royaltyFlag = true;
+  leaseFlag = true;
+  exciseTaxFlag = true;
 
   itemSearch = '';
   invoiceSearch = '';
@@ -203,7 +210,7 @@ export class MiningSaleComponent implements OnInit {
       invoiceDate: this.today(),
       partyID: 0,
       vehicleDetail: '',
-      cusVehID:0,
+      cusVehID: 0,
 
       remarks: '',
       deliveryDate: this.today(),
@@ -213,6 +220,9 @@ export class MiningSaleComponent implements OnInit {
       transportCharges: 0,
       transportPartyID: 0,
       labourCharges: 0,
+      royaltyCharges: 0,
+      leaseCharges: 0,
+      exciseCharges: 0,
       productDetail: [],
       paymentType: 'Cash',
       billDiscount: 0,
@@ -224,13 +234,13 @@ export class MiningSaleComponent implements OnInit {
 
   onPaymentTypeChange() {
     const total = this.invoiceGrandTotal(this.model);
-    if (this.model.paymentType === 'Cash') {
-      this.model.cashAmount = 0;
-      this.model.bankAmount = 0;
-      this.model.bankCoaID = 0;
-    } else if (this.model.paymentType === 'Bank') {
+     if (this.model.paymentType === 'Bank') {
       this.model.cashAmount = 0;
       this.model.bankAmount = total;
+    }else  {
+      this.model.bankCoaID = 0;
+      this.model.bankAmount = 0;
+      this.model.cashAmount = 0;
     }
   }
   bankCoaList: any = [];
@@ -246,8 +256,8 @@ export class MiningSaleComponent implements OnInit {
 
 
   addItem(item: any): void {
-    
-    if(this.model.cusVehID == 0){
+
+    if (this.model.cusVehID == 0) {
       this.msg.WarnNotify('Select Vehicle First');
       return;
     }
@@ -256,7 +266,7 @@ export class MiningSaleComponent implements OnInit {
     if (existing) {
       existing.quantity++;
     } else {
-      this.model.productDetail.push({ ...item, quantity: 1,vehCapacity:this.tmpVehCapacity });
+      this.model.productDetail.push({ ...item, quantity: 1, vehCapacity: this.tmpVehCapacity });
     }
     this.itemSearch = '';
     $('#searchItem').trigger('focus');
@@ -275,8 +285,49 @@ export class MiningSaleComponent implements OnInit {
     return inv.productDetail.reduce((s, p) => s + this.lineTotal(p), 0);
   }
 
+  get royaltyAmount(): number {
+  return this.model.productDetail.length > 0 && this.royaltyFlag
+    ? this.model.royaltyCharges || 0
+    : 0;
+}
+get leaseAmount(): number {
+  return this.model.productDetail.length > 0 && this.leaseFlag
+    ? this.model.leaseCharges || 0
+    : 0;
+}
+get exciseAmount(): number {
+  return this.model.productDetail.length > 0 && this.exciseTaxFlag
+    ? this.model.exciseCharges || 0
+    : 0;
+}
+
   invoiceGrandTotal(inv: SaleInvoice): number {
-    return this.invoiceSubTotal(inv) - Number(inv.billDiscount || 0) + (inv.transportCharges + inv.labourCharges || 0);
+
+    const hasProducts = this.model.productDetail?.length > 0;
+
+    const royalty = this.royaltyFlag && hasProducts
+      ? Number(inv.royaltyCharges || 0)
+      : 0;
+
+    const lease = this.leaseFlag && hasProducts
+      ? Number(inv.leaseCharges || 0)
+      : 0;
+
+    const excise = this.exciseTaxFlag && hasProducts
+      ? Number(inv.exciseCharges || 0)
+      : 0;
+
+    const transport = Number(inv.transportCharges || 0);
+    const labour = Number(inv.labourCharges || 0);
+    const discount = Number(inv.billDiscount || 0);
+
+    return this.invoiceSubTotal(inv)
+      - discount
+      + transport
+      + labour
+      + royalty
+      + lease
+      + excise;
   }
 
   invoiceProfit(inv: SaleInvoice): number {
@@ -309,7 +360,6 @@ export class MiningSaleComponent implements OnInit {
     this.http.get(url).subscribe(
       {
         next: (Response: any) => {
-          console.log(Response, 'Saved Invoices');
           this.tmpSavedDataList = Response;
           this.savedDataList = Response;
         }
@@ -340,7 +390,6 @@ export class MiningSaleComponent implements OnInit {
     this.getBillDetail(record.invBillNo).subscribe(
       {
         next: (Response: any) => {
-          console.log(Response, 'Bill Detail')
           this.tmpProductDetailList = Response;
         }
       }
@@ -427,7 +476,7 @@ export class MiningSaleComponent implements OnInit {
       return;
     }
 
-    if (data.bankAmount > 0 &&  (data.bankCoaID == 0 || data.bankCoaID == null || data.bankCoaID == undefined)) {
+    if (data.bankAmount > 0 && (data.bankCoaID == 0 || data.bankCoaID == null || data.bankCoaID == undefined)) {
       this.msg.WarnNotify('Select Bank');
       return;
     }
@@ -444,7 +493,7 @@ export class MiningSaleComponent implements OnInit {
         ProductID: e.mnuItemID,
         MnuItemID: e.mnuItemID,
         ProductTitle: e.mnuItemTitle,
-        VehCapacity:e.vehCapacity,
+        VehCapacity: e.vehCapacity,
         Quantity: e.quantity,
         CostPrice: e.mnuItemCostPrice,
         AvgCostPrice: e.mnuItemAvgCostPrice,
@@ -485,12 +534,12 @@ export class MiningSaleComponent implements OnInit {
       MiningSaleDetail: JSON.stringify(miningSaleDetail),
       LocationID: 1,
       UserID: this.global.getUserID(),
-      cusVehID:data.cusVehID
+      cusVehID: data.cusVehID,
+      RoyaltyCharges: this.royaltyFlag ? data.royaltyCharges || 0 : 0,
+      LeaseCharges: this.leaseFlag ? data.leaseCharges || 0 : 0,
+      ExciseCharges: this.exciseTaxFlag ? data.exciseCharges || 0 : 0
     }
 
-
-
-    console.log(postData, 'postData');
 
     if (data.invoiceNo) {
       this.global.openPinCode().subscribe(pin => {
@@ -518,7 +567,6 @@ export class MiningSaleComponent implements OnInit {
 
 
     var url = `${environment.mainApi + this.global.miningLink + insertType}`;
-    console.log(payload, url);
     this.app.startLoaderDark();
     this.http.post(url, payload).subscribe(
       {
@@ -552,13 +600,12 @@ export class MiningSaleComponent implements OnInit {
   edit(item: any): void {
     // this.editIndex = this.invoices.indexOf(inv);
     // this.model = JSON.parse(JSON.stringify(inv));
-    console.log(item, 'Edit')
     this.model = {
       invoiceNo: item.invBillNo,
       invoiceDate: new Date(item.invDate),
       partyID: item.partyID,
       vehicleDetail: item.vehicleDetail,
-      cusVehID:item.cusVehID,
+      cusVehID: item.cusVehID,
       remarks: item.remarks,
       deliveryDate: new Date(item.deliveryDate),
       deliverTo: item.deliverTo,
@@ -567,6 +614,9 @@ export class MiningSaleComponent implements OnInit {
       transportCharges: item.transportCharges,
       transportPartyID: item.transportPartyID,
       labourCharges: item.labourCharges,
+      royaltyCharges: item.royaltyCharges,
+      leaseCharges: item.leaseCharges,
+      exciseCharges: item.exciseCharges,
       productDetail: [],
       paymentType: item.paymentType,
       billDiscount: item.billDiscount,
@@ -579,7 +629,6 @@ export class MiningSaleComponent implements OnInit {
     this.getBillDetail(item.invBillNo).subscribe(
       {
         next: (Response: any) => {
-          console.log(Response, "Bill Detail Edit")
           if (Response.length > 0) {
             this.model.bankAmount = Response[0].bankCash;
             this.model.bankCoaID = Response[0].coaID;
@@ -591,7 +640,7 @@ export class MiningSaleComponent implements OnInit {
                 quantity: e.quantity,
                 mnuItemCostPrice: e.costPrice,
                 mnuItemSalePrice: e.salePrice,
-                vehCapacity:e.vehCapacity,
+                vehCapacity: e.vehCapacity,
                 mnuItemAvgCostPrice: e.avgCostPrice,
               }
             })
@@ -651,6 +700,7 @@ export class MiningSaleComponent implements OnInit {
 
   reset(): void {
     this.model = this.emptyInvoice();
+    this.getConstantValues();
     this.itemSearch = '';
   }
 
@@ -802,8 +852,8 @@ export class MiningSaleComponent implements OnInit {
 
   }
 
-  printToken(item:any){
-        this.tokenPrint.printInvoice(item.invBillNo);
+  printToken(item: any) {
+    this.tokenPrint.printInvoice(item.invBillNo);
 
   }
 
@@ -812,6 +862,25 @@ export class MiningSaleComponent implements OnInit {
       this.model.labourCharges = 0;
       this.model.transportCharges = 0;
     }
+  }
+
+
+
+  getConstantValues() {
+    var url = `${environment.mainApi + this.global.companyLink}GetCodeConstant?Module=mine`;
+
+    this.http.get(url).subscribe(
+      {
+        next: (Response: any) => {
+
+          this.model.leaseCharges = Response.filter((e: any) => e.codeConstantTitle == 'Lease')[0].amount;
+          this.model.royaltyCharges = Response.filter((e: any) => e.codeConstantTitle == 'Royalty')[0].amount;
+          this.model.exciseCharges = Response.filter((e: any) => e.codeConstantTitle == 'Excise')[0].amount;
+
+
+        }
+      }
+    )
   }
 
 

@@ -1233,9 +1233,6 @@ export class DigitalInvoicesSaleComponent implements OnInit {
         ScenarioId: this.scenarioID
       }
 
-
-      console.log(postData);
-
       if (this.global.SubscriptionExpired()) {
         Swal.fire({
           title: 'Alert!',

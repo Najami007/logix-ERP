@@ -23,7 +23,6 @@ import { FileOwnershipComponent } from './file-ownership/file-ownership.componen
 import { FileComponent } from './file/file.component';
 import { MapPlotComponent } from './map-plot/map-plot.component';
 import { FileTransferComponent } from './file-transfer/file-transfer.component';
-import { TextMaskModule } from 'angular2-text-mask';
 
 
 
@@ -74,11 +73,9 @@ export const societyRoutes: Route[] = [
     MaterialModule,
     FormsModule,
     ReactiveFormsModule,
-    //Ng2SearchPipeModule,
     MatFormFieldModule,
     ChartModule,
     NgxMatSelectSearchModule,
-     TextMaskModule,
     PipesModule
   ]
 })

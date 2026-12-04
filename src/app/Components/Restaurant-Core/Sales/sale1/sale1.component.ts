@@ -816,7 +816,8 @@ export class Sale1Component implements OnInit {
   }
 
 
-
+  //////////////////////////////////////////////////////////////////
+  isProcessing = false;
 
   save(type: any, SendToFbr: any, printFlag?: any) {
 
@@ -945,7 +946,9 @@ export class Sale1Component implements OnInit {
 
 
     if (type === 'hold' || type === 'rehold') {
+      if (this.isProcessing) return;
 
+      this.isProcessing = true;
       this.app.startLoaderDark();
 
       const isHold = type === 'hold';
@@ -967,6 +970,7 @@ export class Sale1Component implements OnInit {
             const invoiceNo = response.invNo;
 
             this.reset();
+
 
 
             if (printFlag) {
@@ -996,6 +1000,8 @@ export class Sale1Component implements OnInit {
             this.msg.WarnNotify(response.msg);
           }
 
+          this.isProcessing = false;
+
           this.app.stopLoaderDark();
 
           if (!this.tabletPrintFeature) {
@@ -1004,7 +1010,7 @@ export class Sale1Component implements OnInit {
         },
 
         error: (error: any) => {
-
+          this.isProcessing = false;
           console.log(error);
           this.msg.WarnNotify(error);
           this.app.stopLoaderDark();
@@ -1078,58 +1084,8 @@ export class Sale1Component implements OnInit {
   }
 
 
-  printKOT(invNo: any) {
-
-    if (this.DisableDineInKotPrintFeature && this.orderType == 'Dine In') return;
 
 
-
-    if ((this.printKotFeature && !this.PrintKotAreawiseFeature) || this.global.getKOTApproval()) {
-      var printData = this.tableData.filter((e: any) => e.entryType == 'New');
-      if (printData.length > 0) {
-        this.KotPrint.printBill(invNo, false, true, printData);
-      }
-
-    }
-
-
-    if (this.PrintKotAreawiseFeature && this.printKotFeature) {
-      const printData = this.tableData.filter((e: any) => e.entryType == 'New');
-      if (printData.length > 0) {
-        const dataRows = this.global.filterUniqueValuesByKey(printData, 'cookingAriaID');
-
-        const printSequentially = async () => {
-          for (const e of dataRows) {
-            const kotItems = printData.filter((p: any) => e.cookingAriaID == p.cookingAriaID);
-            // 👇 wait for each print to finish
-            await this.printKotAsync(invNo, false, true, kotItems);
-          }
-        };
-
-        printSequentially();
-      }
-    }
-
-
-  }
-
-
-  private printKotAsync(invNo: any, voidFlag: any, isKOT: boolean = false, kotItems: any[]): Promise<void> {
-    return new Promise((resolve) => {
-      // if KotPrint.printBill has a callback/event, hook it here
-      this.KotPrint.printBill(invNo, voidFlag, isKOT, kotItems);
-
-      // 👇 if printBill is instant and doesn't return promise,
-      // add a small delay so printer catches up
-      setTimeout(() => resolve(), 800); // adjust delay as needed
-    });
-  }
-
-
-
-
-  //////////////////////////////////////////////////////////////////
-  isProcessing = false;
 
   InsertSale(SendToFbr: any) {
 
@@ -1220,6 +1176,55 @@ export class Sale1Component implements OnInit {
       }
     )
 
+  }
+
+
+
+  printKOT(invNo: any) {
+
+    if (this.DisableDineInKotPrintFeature && this.orderType == 'Dine In') return;
+
+
+
+    if ((this.printKotFeature && !this.PrintKotAreawiseFeature) || this.global.getKOTApproval()) {
+      var printData = this.tableData.filter((e: any) => e.entryType == 'New');
+      if (printData.length > 0) {
+        this.KotPrint.printBill(invNo, false, true, printData);
+      }
+
+    }
+
+
+    if (this.PrintKotAreawiseFeature && this.printKotFeature) {
+      const printData = this.tableData.filter((e: any) => e.entryType == 'New');
+      if (printData.length > 0) {
+        const dataRows = this.global.filterUniqueValuesByKey(printData, 'cookingAriaID');
+
+        const printSequentially = async () => {
+          for (const e of dataRows) {
+            const kotItems = printData.filter((p: any) => e.cookingAriaID == p.cookingAriaID);
+            // 👇 wait for each print to finish
+            await this.printKotAsync(invNo, false, true, kotItems);
+          }
+        };
+
+        printSequentially();
+      }
+    }
+
+
+  }
+
+
+  private printKotAsync(invNo: any, voidFlag: any, isKOT: boolean = false, kotItems: any[]): Promise<void> {
+    return new Promise((resolve) => {
+      // if KotPrint.printBill has a callback/event, hook it here
+      this.KotPrint.printBill(invNo, voidFlag, isKOT, kotItems);
+
+      // 👇 if printBill is instant and doesn't return promise,
+      // add a small delay so printer catches up
+      setTimeout(() => resolve(), 800); // adjust delay as needed
+    });
   }
 
   /////////////////////////////////////////////////////////////////

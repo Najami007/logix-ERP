@@ -6,7 +6,7 @@ import { GlobalDataModule } from 'src/app/Shared/global-data/global-data.module'
 import { NotificationService } from 'src/app/Shared/service/notification.service';
 import { environment } from 'src/environments/environment.development';
 
-import * as $ from 'jquery';
+import  $ from 'jquery';
 
 @Component({
   selector: 'app-purchase-bill-print',

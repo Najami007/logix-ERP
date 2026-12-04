@@ -1,0 +1,115 @@
+<div id="historyPrintDiv" class="d-none">
+
+
+    <div class="p-2">
+      
+        <!-- <div class="d-flex mb-1">
+
+            <div class="d-flex border border-dark p-2 me-1 w-50">
+                <div class="row">
+                    <label class="fw-bold">Date</label>
+                    <label class="fw-bold">Inv No</label>
+                    <label class="fw-bold" *ngIf="myBookerName">Booker</label>
+                    <label class="fw-bold" *ngIf="myLocation">Location</label>
+
+                </div>
+                <div class="row">
+                    <label>{{myInvoiceDate | date:'dd-MM-yyyy'}}</label>
+                    <label>{{myInvoiceNo}}</label>
+                    <label *ngIf="myBookerName">{{myBookerName}}</label>
+                    <label *ngIf="myLocation">{{myLocation}}</label>
+
+                </div>
+            </div>
+            <div class="d-flex border border-dark p-2 w-50">
+                <div class="row">
+
+                    <label class="fw-bold">Party</label>
+                    <label class="fw-bold">Remarks</label>
+                </div>
+                <div class="row">
+
+                    <label>{{myPartyName}}</label>
+                    <label>{{myInvRemarks}}</label>
+                </div>
+            </div>
+
+        </div> -->
+
+        <div class="text-center">
+            <h3>Purchase Price Comparison</h3>
+        </div>
+        <table class="table table-purchase">
+            <thead>
+                <tr>
+                    <th>S#</th>
+                    <!-- <th class="col-lg-2">Barcode</th> -->
+                    <th class="col-lg-3">Product Name</th>
+                    <!-- <th style="width: 100px;">Expiry</th> -->
+                    <!-- <th class="text-center">Quantity</th> -->
+               
+                      <th class=" text-center">Party</th>
+                    <th class=" text-center">Bill #1</th>
+                    <th class=" text-center">Cost</th>
+
+                    <th class=" text-center">Party</th>
+                    <th class=" text-center">Bill #2</th>
+                    <th class=" text-center">Cost</th>
+
+                    <th class=" text-center">Party</th>
+                    <th class=" text-center">Bill #3</th>
+                    <th class=" text-center">Cost</th>
+
+                    <th class=" text-center">Party</th>
+                    <th class=" text-center" >Current Bill</th>
+                    <th class=" text-center">Cost</th>
+                  
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of myTableDataList index as index">
+                    <td class="text-center">{{index+1}}</td>
+                    <!-- <td class="col-lg-2">{{item.barcode}}</td> -->
+                    <td>
+                        <div>
+                            <span>{{item.productTitle}}</span>
+                            <div class="d-flex">
+                                <span>({{item.barcode}})</span>
+                            </div>
+                        </div>
+                    </td>
+                    <!-- <td s></td> -->
+                    <!-- <td class="text-center ">{{item.quantity |number}}</td> -->
+
+                    <td>{{item.lastPartyName1}}</td>
+                    <td  >{{item.lastBillNo1}}</td>
+                    <td class="text-end ">{{item.lastCostPrice1 |number: '1.0-2'}}</td>
+
+
+                    <td>{{item.lastPartyName2}}</td>
+                    <td class="text-end ">{{item.lastBillNo2}}</td>
+                    <td class="text-end ">{{item.lastCostPrice2 |number: '1.0-2'}}</td>
+
+                    <td>{{item.lastPartyName3}}</td>
+                    <td class="text-end " >{{item.lastBillNo3 }}</td>
+                    <td class="text-end ">{{item.lastCostPrice3 |number: '1.0-2'}}</td>
+
+                    <td>{{item.partyName}}</td>
+                    <td class="text-end ">{{item.invBillNo}}</td>
+                    <td class="text-end ">{{item.costPrice  |number: '1.0-2'}}</td>
+                   
+
+
+                </tr>
+                
+            </tbody>
+
+        </table>
+        <br>
+
+    
+    </div>
+
+
+</div>

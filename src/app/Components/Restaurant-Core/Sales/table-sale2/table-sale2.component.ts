@@ -11,8 +11,9 @@ import Swal from 'sweetalert2';
 import { RestKotPrintComponent } from '../SaleCommonComponent/rest-kot-print/rest-kot-print.component';
 import { RestSaleBillPrintComponent } from '../SaleCommonComponent/rest-sale-bill-print/rest-sale-bill-print.component';
 import { SaleBillDetailComponent } from '../sale1/sale-bill-detail/sale-bill-detail.component';
-import * as $ from 'jquery';
 import { CommentCardComponent } from '../SaleCommonComponent/comment-card/comment-card.component';
+import { error } from 'jquery';
+import { retry } from 'rxjs';
 
 @Component({
   selector: 'app-table-sale2',
@@ -24,12 +25,36 @@ export class TableSale2Component implements OnInit {
 
   @ViewChild(RestSaleBillPrintComponent) billPrint: any;
   @ViewChild(RestKotPrintComponent) KotPrint: any;
-  @ViewChild(CommentCardComponent) commentCard:any;
+  @ViewChild(CommentCardComponent) commentCard: any;
+
 
   showCmpNameFeature: any = this.global.showCmpNameFeature;
   waiterFeature = this.global.waiterFeature;
   FBRFeature = this.global.FBRFeature;
+  gstFeature = this.global.gstFeature;
+
+  serviceChargesFeature = this.global.serviceChargeFeature;
+  RestSimpleSaleFeature = this.global.RestSimpleSaleFeature;
+  BankShortCutsFeature = this.global.BankShortCutsFeature;
   coverOfFeature = this.global.coverOfFeature;
+  disableDate = this.global.disableSaleDate;
+  customerFeature = this.global.customerFeature;
+  defaultOrderTypeFeature = this.global.DefaultOrderType;
+  disableDiscPwd = this.global.DisableDiscPwd;
+  disablePrintPwd = this.global.DisablePrintPwd;
+  autoTableSelectFeature = this.global.AutoTableSelect;
+  postBillFeature = this.global.postSale;
+  RestBillUserwise = this.global.RestBillUserwise;
+  tabletPrintFeature = this.global.TabletPrintFeature;
+  PrintKotAreawiseFeature = this.global.PrintKotAreawiseFeature;
+  printKotFeature = this.global.printKot;
+  DisableDineInKotPrintFeature = this.global.DisableDineInKotPrintFeature;
+  delRestSaleFeature = this.global.delRestSaleFeature;
+
+  editRestSaleFeature = this.global.editRestSaleFeature;
+  buzzerNoFeature = this.global.buzzerNoFeature;
+  NonFBRFeature = this.global.NonFBRFeature;
+
   CommentCardFeature = this.global.CommentCard;
   appVisibility() {
     if (document.hidden) {
@@ -37,6 +62,7 @@ export class TableSale2Component implements OnInit {
     }
     else {
       this.getHoldBills();
+      this.getCustomerOrders();
 
     }
   }
@@ -51,6 +77,9 @@ export class TableSale2Component implements OnInit {
   companyAddress: any = '';
   CompanyMobile: any = '';
   companyName: any = '';
+  cashGSTValue = this.global.GetGSTValue('Cash');
+  cardGstValue = this.global.GetGSTValue('Bank');
+
 
   mobileMask = this.global.mobileMask;
 
@@ -111,6 +140,7 @@ export class TableSale2Component implements OnInit {
     this.getBankList();
     this.getSavedBill();
     this.getBookerList();
+    this.getCustomerOrders();
   }
 
 
@@ -139,7 +169,7 @@ export class TableSale2Component implements OnInit {
   PartyID = 0;
   invoiceDate: Date = new Date();
   categoryID: any = 0;
-  orderType = '';
+  orderType = 'Dine In';
   paymentType = 'Cash';
   cash: any = 0;
   bankCash: any = 0;
@@ -177,10 +207,10 @@ export class TableSale2Component implements OnInit {
   discPer = 0;
   discAmount = 0;
 
-  getBookerList(){
+  getBookerList() {
 
     this.global.getBookerList().subscribe((data: any) => { this.bookerList = data; });
-}
+  }
 
 
   focusTo(id: any) {
@@ -218,15 +248,15 @@ export class TableSale2Component implements OnInit {
       this.msg.WarnNotify('Select Table')
     } else if (this.tempOrderType == '' || this.tempOrderType == undefined || this.tempOrderType == null) {
       this.msg.WarnNotify('Select Order Type')
-    } 
+    }
     else if (this.tempOrderType == 'Dine In' && this.coverOfFeature && (this.coverOf == '' || this.coverOf == 0 || this.coverOf == undefined)) {
       this.msg.WarnNotify('Enter Cover oF')
     }
     else if (this.BookerID == 0 && this.waiterFeature) {
       this.msg.WarnNotify('Select Waiter')
     } else {
-      
-      if(!this.coverOfFeature){
+
+      if (!this.coverOfFeature) {
         this.coverOf = 0;
       }
 
@@ -243,10 +273,7 @@ export class TableSale2Component implements OnInit {
       }
       this.orderType = this.tempOrderType;
 
-      this.global.closeBootstrapModal('#NewBill',true);
-
-
-
+      this.global.closeBootstrapModal('#NewBill', true);
 
     }
 
@@ -258,11 +285,12 @@ export class TableSale2Component implements OnInit {
   getBankList() {
 
     this.global.getBankList().subscribe((data: any) => {
-       this.bankCoaList = data; 
-       setTimeout(() => {
+      this.bankCoaList = data;
+      setTimeout(() => {
         this.bankCoaID = data[0].coaID;
-      }, 200);});
-}
+      }, 200);
+    });
+  }
 
   ///////////////////////////////////////////////////////////
 
@@ -279,14 +307,14 @@ export class TableSale2Component implements OnInit {
 
   }
 
-  OnCatChange(item:any){
+  OnCatChange(item: any) {
     this.categoryID = item.recipeCatID;
-    if(item.recipeCatID > 0){
-      this.RecipeList = this.tempRecipeList.filter((e:any)=> e.recipeCatID == item.recipeCatID);
-    }else{
+    if (item.recipeCatID > 0) {
+      this.RecipeList = this.tempRecipeList.filter((e: any) => e.recipeCatID == item.recipeCatID);
+    } else {
       this.RecipeList = this.tempRecipeList;
     }
-   
+
   }
 
 
@@ -330,7 +358,7 @@ export class TableSale2Component implements OnInit {
     }
     if (this.orderType == 'Dine In') {
       this.OtherCharges = 0;
-      if(this.global.validCharges(this.subTotal)){
+      if (this.global.validCharges(this.subTotal)) {
         this.OtherCharges = this.subTotal * (this.serviceCharges / 100);
       }
     }
@@ -350,41 +378,47 @@ export class TableSale2Component implements OnInit {
   ///////////////////////////////////////////////////////////////
 
   productSelected(item: any, qty: any) {
-    
+
     if (this.orderType == '') {
-      this.msg.WarnNotify('Select The Order type')
-    } else if (this.tableID == 0 && this.orderType == 'Dine In') {
-      this.msg.WarnNotify('Table Number Must be Selected');
-    } else if (qty <= 0) {
-      this.msg.WarnNotify('Enter Valid Quantity')
-    } else {
-      var index = this.tableData.findIndex((e: any) => e.recipeID == item.recipeID && e.entryType == 'New');
-
-      if (index >= 0 ) {
-        this.tableData[index].quantity += 1;
-      }else{
-        this.tableData.push({
-          productID: item.productID,
-          productTitle: item.recipeTitle,
-          quantity: qty,
-          costPrice: item.recipeCostPrice,
-          avgCostPrice: item.avgCostPrice,
-          salePrice: item.recipeSalePrice,
-          recipeID: item.recipeID,
-          cookingAriaID: item.cookingAriaID,
-          cookingTime: item.cookingTime,
-          requestType: 'Order',
-          entryType: 'New',
-          autoInvDetID: 0,
-        });
-      }
-
-     
-      // this.tableData.push({recipeID:item.recipeID,recipeTitle:item.recipeTitle,quantity:qty,recipeSalePrice:item.recipeSalePrice});
-
-      // }
-      this.getTotal();
+      this.msg.WarnNotify('Select The Order type');
+      return;
     }
+    if (this.tableID == 0 && this.orderType == 'Dine In') {
+      this.msg.WarnNotify('Table Number Must be Selected');
+      return;
+    }
+    if (qty <= 0) {
+      this.msg.WarnNotify('Enter Valid Quantity');
+      return;
+    }
+
+    var index = this.tableData.findIndex((e: any) => e.recipeID == item.recipeID && e.entryType == 'New');
+
+    if (index >= 0) {
+      this.tableData[index].quantity += 1;
+    } else {
+      this.tableData.push({
+        productID: item.productID,
+        productTitle: item.recipeTitle,
+        quantity: qty,
+        costPrice: item.recipeCostPrice,
+        avgCostPrice: item.avgCostPrice,
+        salePrice: item.recipeSalePrice,
+        recipeID: item.recipeID,
+        cookingAriaID: item.cookingAriaID,
+        cookingTime: item.cookingTime,
+        requestType: 'Order',
+        entryType: 'New',
+        autoInvDetID: 0,
+      });
+    }
+
+
+    // this.tableData.push({recipeID:item.recipeID,recipeTitle:item.recipeTitle,quantity:qty,recipeSalePrice:item.recipeSalePrice});
+
+    // }
+    this.getTotal();
+
     this.tempProdRow = [];
     this.tempQty = 1;
 
@@ -424,152 +458,203 @@ export class TableSale2Component implements OnInit {
 
   /////////////////////////////////////////////////////////////////
 
-  generateGst(){
-    if(this.FBRFeature &&  (this.paymentType == 'Cash' || this.paymentType == 'Split')){
-      this.gstValue = this.global.ResCashGst;
-      this.GstAmount = (this.subTotal * this.gstValue) / 100;
+
+  /////////////////////////////////////////////////////////////////
+  generateGst() {
+
+    this.gstValue = 0;
+    this.GstAmount = 0;
+
+    if (!this.gstFeature) {
+      return;
     }
-    if(this.FBRFeature && this.paymentType == 'Bank'){
-      this.gstValue = this.global.ResCardGst;
-      this.GstAmount = (this.subTotal * this.gstValue) / 100;
+
+    switch (this.paymentType) {
+
+      case 'Cash':
+      case 'Split':
+        this.gstValue = this.cashGSTValue;
+        break;
+
+      case 'Bank':
+
+        if (this.bankCoaID > 0) {
+
+          const coa = this.bankCoaList.find((e: any) => e.coaID == this.bankCoaID);
+
+          this.gstValue = this.cardGstValue;
+
+          // this.gstValue = coa?.coaTitle === 'Card'
+          //   ? this.cardGstValue
+          //   : this.cashGSTValue;
+
+        } else {
+
+          this.gstValue = this.cardGstValue;
+
+        }
+
+        break;
+
+      case 'Complimentary':
+        this.gstValue = 0;
+        break;
     }
+    this.GstAmount = (this.subTotal) * this.gstValue / 100;
   }
 
   save(type: any) {
 
+    const totalAmount = Number(this.netTotal) + Number(this.GstAmount);
+    const cash = Number(this.cash || 0);
+    const bankCash = Number(this.bankCash || 0);
 
-   
- 
-
-    if (this.orderType == 'Dine In' && (this.tableID == 0 || this.tableID == undefined)) {
-      this.msg.WarnNotify('Select Table')
-    } else if (this.orderType == '' || this.orderType == undefined) {
-      this.msg.WarnNotify('Select Order Type')
-    }else if (type == 'sale' && (this.paymentType == '' || this.paymentType == undefined)) {
-      this.msg.WarnNotify('Select Payment Type')
+    if (this.orderType === 'Dine In' && !this.tableID) {
+      this.msg.WarnNotify('Select Table');
+      return;
     }
-     else if (this.tableData == '' || this.tableData == undefined) {
-      this.msg.WarnNotify('One Product must be Entered')
-    } else if (type == 'sale' && this.paymentType == 'Split' && ((this.cash + this.bankCash) > (this.netTotal+this.GstAmount) || (this.cash + this.bankCash) < this.netTotal)) {
-      this.msg.WarnNotify('Amount in Not Valid');
-    } else if (type == 'sale' && this.paymentType == 'Cash' && (this.cash < (this.netTotal+this.GstAmount))) {
-      this.msg.WarnNotify('Enter Valid Amount')
-    } else if (type == 'sale' && this.paymentType == 'Bank' && (this.bankCash < (this.netTotal+this.GstAmount))) {
-      this.msg.WarnNotify('Enter Valid Amount')
-    } else if (type == 'sale' && (this.customerName == '' && this.customerMobileno != '')) {
-      this.msg.WarnNotify('Enter Customer Name')
-    } else if (type == 'sale' && this.paymentType == 'Split' && this.cash <= 0) {
-      this.msg.WarnNotify('Cash Amount is Not Valid')
-    } else if (type == 'sale' && this.paymentType == 'Split' && this.bankCash <= 0) {
-      this.msg.WarnNotify('Bank Amount is Not Valid')
-    } else if (type == 'sale' && (this.customerName != '' && this.customerMobileno == '')) {
-      this.msg.WarnNotify('Enter Customer Name')
-    } else if ((this.BookerID == 0 || this.BookerID == undefined) && this.waiterFeature == true) {
-      this.msg.WarnNotify('Select Waiter')
+
+    if (!this.orderType) {
+      this.msg.WarnNotify('Select Order Type');
+      return;
     }
-    else {
 
-      if (this.billDiscount == '' || this.billDiscount == undefined || this.billDiscount == null) {
-        this.billDiscount = 0;
-      }
+    if (type === 'sale' && !this.paymentType) {
+      this.msg.WarnNotify('Select Payment Type');
+      return;
+    }
 
-      if (this.OtherCharges == '' || this.OtherCharges == undefined || this.OtherCharges == null) {
-        this.OtherCharges = 0;
-      }
+    if (!this.tableData || this.tableData.length === 0) {
+      this.msg.WarnNotify('One Product must be Entered');
+      return;
+    }
 
-       var postData = {
-          InvBillNo: this.invBillNo,
-          OrderNo: this.orderNo,
-          InvDate: this.global.dateFormater(this.invoiceDate, '-'),
-          TableID: this.tableID,
-          TmpTableID: this.prevTableID,
-          PartyID: this.PartyID,
-          InvType: "HS",
-          ProjectID: this.ProjectID,
-          BookerID: this.waiterFeature ? this.BookerID : 1,
-          PaymentType: this.paymentType,
-          Remarks: this.billRemarks,
-          OrderType: this.orderType,
-          CoverOf: this.coverOf,
-          OtherCharges: this.OtherCharges,
-          BillDiscount: this.billDiscount,
-          GstAmount:0,
-          GstValue:0,
-          SaleDetail: JSON.stringify(this.tableData),
-
-          UserID: this.global.getUserID()
-    };
-
-      if(this.global.SubscriptionExpired()){
-        Swal.fire({
-          title: 'Alert!',
-          text: 'Subscription Expired Today',
-          position: 'center',
-          icon: 'warning',
-          showCancelButton: false,
-          confirmButtonColor: '#3085d6',
-          cancelButtonColor: '#d33',
-          confirmButtonText: 'OK',
-        });
+    if (type === 'sale' && this.paymentType === 'Split') {
+      if (cash <= 0) {
+        this.msg.WarnNotify('Cash Amount is Not Valid');
         return;
       }
-      if (type == 'hold') {
-        this.app.startLoaderDark()
-        this.http.post(environment.mainApi + this.global.restaurentLink + 'InsertHold',postData).subscribe(
-          (Response: any) => {
 
-            if (Response.msg == 'Data Saved Successfully') {
-              this.tmpInvBillNO = Response.invNo;
-              this.printKOT(Response.invNo);   /////// Will Print KOT ////////////////
-              this.msg.SuccessNotify(Response.msg);
-              this.getTable()
-              this.getRecipeList({ recipeCatID: 0, prodFlag: false });
-              this.reset();
-              this.getHoldBills();
-
-            } else {
-              this.msg.WarnNotify(Response.msg);
-            }
-            this.app.stopLoaderDark();
-          },
-          (Error: any) => {
-            this.msg.WarnNotify(Error);
-            this.app.stopLoaderDark();
-          }
-        )
+      if (bankCash <= 0) {
+        this.msg.WarnNotify('Bank Amount is Not Valid');
+        return;
       }
 
-      if (type == 'rehold') {
-
-        this.app.startLoaderDark()
-        this.http.post(environment.mainApi + this.global.restaurentLink + 'UpdateHold', postData).subscribe(
-          (Response: any) => {
-
-            if (Response.msg == 'Data Updated Successfully') {
-              this.printKOT(Response.invNo); /////// Will Print KOT ////////////////
-              this.msg.SuccessNotify(Response.msg);
-              this.getTable()
-              this.reset();
-              this.getHoldBills();
-
-            } else {
-              this.msg.WarnNotify(Response.msg);
-            }
-            this.app.stopLoaderDark();
-          },
-          (Error: any) => {
-            this.msg.WarnNotify(Error);
-            this.app.stopLoaderDark();
-          }
-        )
-
-
+      if ((cash + bankCash) < totalAmount) {
+        this.msg.WarnNotify('Amount in Not Valid');
+        return;
       }
+    }
+
+    if (type === 'sale' && this.paymentType === 'Cash' && cash < totalAmount) {
+      this.msg.WarnNotify('Enter Valid Amount');
+      return;
+    }
+
+    if (type === 'sale' && this.paymentType === 'Bank' && bankCash < totalAmount) {
+      this.msg.WarnNotify('Enter Valid Amount');
+      return;
+    }
+
+    var postData = {
+      InvBillNo: this.invBillNo,
+      CusOrderNo: this.cusOrderNo,
+      OrderNo: this.orderNo,
+      InvDate: this.global.dateFormater(this.invoiceDate, '-'),
+      TableID: this.tableID,
+      TmpTableID: this.prevTableID,
+      PartyID: this.PartyID,
+      InvType: "HS",
+      ProjectID: this.ProjectID,
+      BookerID: this.waiterFeature ? this.BookerID : 1,
+      PaymentType: this.paymentType,
+      Remarks: this.billRemarks || '-',
+      OrderType: this.orderType,
+      CoverOf: this.coverOf || 0,
+      OtherCharges: this.OtherCharges,
+      BillDiscount: this.billDiscount,
+      GstAmount: 0,
+      GstValue: 0,
+      SaleDetail: JSON.stringify(this.tableData),
+
+      UserID: this.global.getUserID()
+    };
+    if (this.global.SubscriptionExpired()) {
+      Swal.fire({
+        title: 'Alert!',
+        text: 'Subscription Expired Today',
+        position: 'center',
+        icon: 'warning',
+        showCancelButton: false,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'OK',
+      });
+      return;
+    }
+    if (type == 'hold') {
+      this.app.startLoaderDark()
+      this.http.post(environment.mainApi + this.global.restaurentLink + 'InsertHold', postData).subscribe(
+        (Response: any) => {
+
+          if (Response.msg == 'Data Saved Successfully') {
+            this.tmpInvBillNO = Response.invNo;
+            if(this.cusOrderNo != ''){
+              this.approveCustomerOrder({cusOrderNo:this.cusOrderNo});
+            }
+            this.printKOT(Response.invNo);   /////// Will Print KOT ////////////////
+            this.msg.SuccessNotify(Response.msg);
+            this.getTable()
+            this.getRecipeList({ recipeCatID: 0, prodFlag: false });
+            this.reset();
+            this.getHoldBills();
+            this.getCustomerOrders();
+
+
+          } else {
+            this.msg.WarnNotify(Response.msg);
+          }
+          this.app.stopLoaderDark();
+        },
+        (Error: any) => {
+          console.log(Error);
+          this.msg.WarnNotify(Error);
+          this.app.stopLoaderDark();
+        }
+      )
+    }
+
+    if (type == 'rehold') {
+
+      this.app.startLoaderDark()
+      this.http.post(environment.mainApi + this.global.restaurentLink + 'UpdateHold', postData).subscribe(
+        (Response: any) => {
+
+          if (Response.msg == 'Data Updated Successfully') {
+            this.printKOT(Response.invNo); /////// Will Print KOT ////////////////
+            this.msg.SuccessNotify(Response.msg);
+            this.getTable()
+            this.reset();
+            this.getHoldBills();
+
+          } else {
+            this.msg.WarnNotify(Response.msg);
+          }
+          this.app.stopLoaderDark();
+        },
+        (Error: any) => {
+          this.msg.WarnNotify(Error);
+          this.app.stopLoaderDark();
+        }
+      )
+
+
+
 
       if (type == 'sale') {
 
         if (this.paymentType == 'Complimentary') {
-          this.global.closeBootstrapModal('#paymentMehtod',true);
+          this.global.closeBootstrapModal('#paymentMehtod', true);
 
           this.global.openPassword('Password').subscribe(pin => {
             if (pin !== '') {
@@ -613,18 +698,52 @@ export class TableSale2Component implements OnInit {
   }
 
 
+
   printKOT(invNo: any) {
-    var printData = this.tableData.filter((e: any) => e.entryType == 'New');
-    if (printData.length > 0 && this.global.getKOTApproval() == true) {
 
-      this.KotPrint.myPrintData = printData;
-      this.KotPrint.printBill(invNo, false);
+    if (this.DisableDineInKotPrintFeature && this.orderType == 'Dine In') return;
 
-      // setTimeout(() => {
-      //   this.global.printData('#print-Kot');
-      // }, 200);
+
+
+    if ((this.printKotFeature && !this.PrintKotAreawiseFeature) || this.global.getKOTApproval()) {
+      var printData = this.tableData.filter((e: any) => e.entryType == 'New');
+      if (printData.length > 0) {
+        this.KotPrint.printBill(invNo, false, true, printData);
+      }
+
     }
 
+
+    if (this.PrintKotAreawiseFeature && this.printKotFeature) {
+      const printData = this.tableData.filter((e: any) => e.entryType == 'New');
+      if (printData.length > 0) {
+        const dataRows = this.global.filterUniqueValuesByKey(printData, 'cookingAriaID');
+
+        const printSequentially = async () => {
+          for (const e of dataRows) {
+            const kotItems = printData.filter((p: any) => e.cookingAriaID == p.cookingAriaID);
+            // 👇 wait for each print to finish
+            await this.printKotAsync(invNo, false, true, kotItems);
+          }
+        };
+
+        printSequentially();
+      }
+    }
+
+
+  }
+
+
+  private printKotAsync(invNo: any, voidFlag: any, isKOT: boolean = false, kotItems: any[]): Promise<void> {
+    return new Promise((resolve) => {
+      // if KotPrint.printBill has a callback/event, hook it here
+      this.KotPrint.printBill(invNo, voidFlag, isKOT, kotItems);
+
+      // 👇 if printBill is instant and doesn't return promise,
+      // add a small delay so printer catches up
+      setTimeout(() => resolve(), 800); // adjust delay as needed
+    });
   }
 
   //////////////////////////////////////////////////////////////////
@@ -632,16 +751,16 @@ export class TableSale2Component implements OnInit {
 
   InsertSale() {
 
-    if (this.customerMobileno == '' || this.customerMobileno == undefined) {
-      this.customerMobileno = '0000-0000000';
-    }
-    if (this.customerName == '' || this.customerName == undefined) {
-      this.customerName = '-';
-    }
-    if (this.invDocument == '' || this.invDocument == undefined) {
-      this.invDocument = '-';
-    }
-   
+    // if (this.customerMobileno == '' || this.customerMobileno == undefined) {
+    //   this.customerMobileno = '0000-0000000';
+    // }
+    // if (this.customerName == '' || this.customerName == undefined) {
+    //   this.customerName = '-';
+    // }
+    // if (this.invDocument == '' || this.invDocument == undefined) {
+    //   this.invDocument = '-';
+    // }
+
 
     this.app.startLoaderDark()
     if (this.validSaleFlag) {
@@ -660,8 +779,8 @@ export class TableSale2Component implements OnInit {
         Remarks: this.billRemarks,
         OrderType: this.orderType,
         CoverOf: this.coverOf,
-        GstAmount:this.GstAmount,
-        GstValue:this.gstValue,
+        GstAmount: this.GstAmount,
+        GstValue: this.gstValue,
         BillTotal: this.subTotal + this.GstAmount,
         BillDiscount: this.billDiscount,
         OtherCharges: this.OtherCharges,
@@ -670,9 +789,9 @@ export class TableSale2Component implements OnInit {
         Change: this.change,
         BankCoaID: this.bankCoaID,
         BankCash: this.bankCash,
-        InvoiceDocument: this.invDocument,
-        CusContactNo: this.customerMobileno,
-        CusName: this.customerName,
+        InvoiceDocument: this.invDocument || '-',
+        CusContactNo: this.customerMobileno || '0000-0000000',
+        CusName: this.customerName || '-',
 
         SaleDetail: JSON.stringify(this.tableData),
         UserID: this.global.getUserID()
@@ -691,7 +810,7 @@ export class TableSale2Component implements OnInit {
               this.reset();
             }, 200);
             /////////// will hide the modal window ///////////
-            this.global.closeBootstrapModal('#paymentMehtod',true);
+            this.global.closeBootstrapModal('#paymentMehtod', true);
 
 
           } else {
@@ -753,7 +872,7 @@ export class TableSale2Component implements OnInit {
 
     this.http.get(environment.mainApi + this.global.restaurentLink + 'GetHoldedBillDetail?BillNo=' + item.invBillNo).subscribe(
       (Response: any) => {
-       
+
         this.tableData = [];
         this.orderNo = Response[0].orderNo;
         Response.forEach((e: any) => {
@@ -980,19 +1099,19 @@ export class TableSale2Component implements OnInit {
 
 
 
-  openQtyModal(){
-    this.global.openBootstrapModal('#qtyModal',true);
-    this.global.closeBootstrapModal('#prodModal',true);
+  openQtyModal() {
+    this.global.openBootstrapModal('#qtyModal', true);
+    this.global.closeBootstrapModal('#prodModal', true);
     setTimeout(() => {
       $('.prodQty').trigger('focus');
-    $('.prodQty').trigger('select');
+      $('.prodQty').trigger('select');
     }, 500);
 
   }
 
-  closeQtyModal(){
+  closeQtyModal() {
     // this.global.openBootstrapModal('#prodModal',true);
-    this.global.closeBootstrapModal('#qtyModal',true);
+    this.global.closeBootstrapModal('#qtyModal', true);
   }
 
 
@@ -1035,6 +1154,11 @@ export class TableSale2Component implements OnInit {
     this.invDocument = '';
     this.mergeBillNo1 = '';
     this.mergeBillNo2 = '';
+    this.cusOrderNo = '';
+    this.customerOrderDetail = [];
+    this.expandedOrderNo = null;
+
+
 
   }
 
@@ -1137,18 +1261,18 @@ export class TableSale2Component implements OnInit {
 
   ////////////////////////////////////////////////////////////
 
-  genDisc(type:any){
+  genDisc(type: any) {
 
-    if(type == 'perc'){
-      this.discAmount = (this.subTotal * this.discPer) /100;
+    if (type == 'perc') {
+      this.discAmount = (this.subTotal * this.discPer) / 100;
     }
-    if(type == 'amt'){
+    if (type == 'amt') {
       this.discPer = (this.discAmount / this.subTotal) * 100;
     }
 
   }
 
-  
+
   verifyDiscount() {
     $('#disc').hide();
     if (this.discAmount > this.netTotal) {
@@ -1165,7 +1289,7 @@ export class TableSale2Component implements OnInit {
           }).subscribe(
             (Response: any) => {
               if (Response.msg == 'Password Matched Successfully') {
-                this.global.closeBootstrapModal('#disc',true);
+                this.global.closeBootstrapModal('#disc', true);
                 this.billDiscount = this.discAmount;
                 this.getTotal();
                 this.discAmount = 0;
@@ -1174,7 +1298,7 @@ export class TableSale2Component implements OnInit {
                 this.msg.WarnNotify(Response.msg);
                 $('#disc').show();
               }
-             
+
               this.app.stopLoaderDark();
             },
             (Error: any) => {
@@ -1249,16 +1373,16 @@ export class TableSale2Component implements OnInit {
 
   tmpProdIndex = 0;
   editQty(item: any, index: any) {
-   if(item.entryType == 'New'){
-    this.tempProdRow = item;
-    this.tmpProdIndex = index;
-    this.global.openBootstrapModal('#qtyModal',true);
-    setTimeout(() => {
-      $('.prodQty').trigger('focus');
-    $('.prodQty').trigger('select');
-    }, 500);
+    if (item.entryType == 'New') {
+      this.tempProdRow = item;
+      this.tmpProdIndex = index;
+      this.global.openBootstrapModal('#qtyModal', true);
+      setTimeout(() => {
+        $('.prodQty').trigger('focus');
+        $('.prodQty').trigger('select');
+      }, 500);
 
-   }
+    }
 
 
     // var qty =  this.tableData[index].quantity;
@@ -1272,14 +1396,14 @@ export class TableSale2Component implements OnInit {
     // }
   }
 
-  changeQty(qty:any){
+  changeQty(qty: any) {
 
     this.tableData[this.tmpProdIndex].quantity = parseFloat(qty);
     this.getTotal();
 
   }
 
-  
+
 
 
   /////////////////////////////////////////////////////////////////////////////
@@ -1363,20 +1487,183 @@ export class TableSale2Component implements OnInit {
 
 
 
-  
- openCommentCard(item:any){
-      // this.commentCard.reset();
-      // this.commentCard.getSavedData(item.invBillNo);
-      // this.commentCard.invBillNo = item.invBillNo;
-      
-      this.global.closeBootstrapModal('#holdedBillModal',true)
-      this.global.openBootstrapModal('#commentCardModal',true)
-    }
+
+  openCommentCard(item: any) {
+    // this.commentCard.reset();
+    // this.commentCard.getSavedData(item.invBillNo);
+    // this.commentCard.invBillNo = item.invBillNo;
+
+    this.global.closeBootstrapModal('#holdedBillModal', true)
+    this.global.openBootstrapModal('#commentCardModal', true)
+  }
 
 
-    saveComments(){
-        this.commentCard.save();
+  saveComments() {
+    this.commentCard.save();
+  }
+
+
+  cusOrderNo: any = '';
+  customerOrderList: any = [];
+
+  getCustomerOrders() {
+    var url = `${environment.mainApi + this.global.restaurentLink}GetCusOrders`;
+    this.http.get(url).subscribe(
+      {
+        next: (Response: any) => {
+          this.customerOrderList = Response;
+
+        }
+      }
+    )
+  }
+
+
+  retriveCustomerOrder(item: any) {
+
+    if (item.orderStatus !== 'Pending') return;
+
+
+    this.getCustomerOrderDetail(item).subscribe(
+      {
+        next: (Response: any) => {
+          console.log(Response, 'Customer Detail');
+          this.reset();
+          var order = Response.order;
+          var od = Response.orderDetail;
+          this.tableID = order.tableID;
+          this.orderType = 'Dine In';
+          this.billRemarks = order.remarks;
+          console.log(this.tableList,'Table List')
+          this.tableTitle = this.tableList.filter((e: any) => e.tableID == order.tableID)[0].tableTitle;
+
+          od.forEach((e: any) => {
+            this.tableData.push({
+              productID: 0,
+              productTitle: e.recipeTitle,
+              quantity: e.quantity,
+              costPrice: e.costPrice,
+              avgCostPrice: e.avgCostPrice,
+              salePrice: e.salePrice,
+              recipeID: e.recipeID,
+              cookingAriaID: e.cookingAriaID,
+              cookingTime: e.cookingTime,
+              requestType: 'Order',
+              entryType: 'New',
+              autoInvDetID: e.autoInvDetID,
+            });
+          });
+
+          this.cusOrderNo = item.cusOrderNo;
+
+          this.global.closeBootstrapModal('#customerBill', true)
+
+        },
+        error: (error: any) => {
+          console.log(error);
+        }
+      }
+    )
+  }
+
+
+  approveCustomerOrder(item: any) {
+    var url = `${environment.mainApi + this.global.restaurentLink}UpdateCusOrderStatus`;
+
+    var postData = {
+      CusOrderNo: item.cusOrderNo,
+      orderStatus: 'Approved',
+      RejectReason: '-',
+      UserID: this.global.getUserID()
+
     }
+    this.http.post(url, postData).subscribe(
+      {
+        next: (Response: any) => {
+          this.msg.SuccessNotify(Response.msg);
+          this.getCustomerOrders();
+
+        },
+        error: (error: any) => {
+          console.log(error);
+          this.msg.WarnNotify(`Status Code:${error.status} ${error.error.msg}`);
+          this.app.stopLoaderDark();
+        }
+      }
+    )
+
+
+  }
+
+
+  removeCustomerOrder(item: any) {
+    var url = `${environment.mainApi + this.global.restaurentLink}UpdateCusOrderStatus`;
+
+    var postData = {
+      CusOrderNo: item.cusOrderNo,
+      orderStatus: 'Rejected',
+      RejectReason: '-',
+      UserID: this.global.getUserID()
+
+    }
+
+    Swal.fire({
+      title: "Do you want to reject Order?",
+      showCancelButton: true,
+      confirmButtonText: "Yes",
+    }).then((result) => {
+      /* Read more about isConfirmed, isDenied below */
+      if (result.isConfirmed) {
+        this.http.post(url, postData).subscribe(
+          {
+            next: (Response: any) => {
+              this.msg.SuccessNotify(Response.msg);
+              this.getCustomerOrders();
+
+            },
+            error: (error: any) => {
+              console.log(error);
+              this.msg.WarnNotify(`Status Code:${error.status} ${error.error.msg}`);
+              this.app.stopLoaderDark();
+            }
+          }
+        )
+      }
+    });
+
+
+
+  }
+
+  expandedOrderNo: any = null;
+  customerOrderDetail: any[] = [];
+
+  toggleOrderDetail(item: any) {
+    if (this.expandedOrderNo === item.cusOrderNo) {
+      this.expandedOrderNo = null;
+      this.customerOrderDetail = [];
+      return;
+    }
+
+    this.expandedOrderNo = item.cusOrderNo;
+    this.customerOrderDetail = [];
+
+
+    this.getCustomerOrderDetail(item).subscribe({
+      next: (Response: any) => {
+        this.customerOrderDetail = Response.orderDetail || [];
+      },
+      error: (error: any) => {
+        console.log(error);
+      }
+    });
+  }
+
+  getCustomerOrderDetail(item: any) {
+    var url = `${environment.mainApi + this.global.restaurentLink}GetCusOrderDetail?CusOrderNo=${item.cusOrderNo}`;
+
+    return this.http.get(url).pipe(retry(3));
+  }
 
 
 }

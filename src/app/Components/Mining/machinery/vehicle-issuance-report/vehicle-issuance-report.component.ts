@@ -96,7 +96,6 @@ export class VehicleIssuanceReportComponent {
     this.http.get(url).subscribe(
       {
         next: (Response: any) => {
-          console.log(Response);
           this.reset();
           if (Response.length == 0 || Response == null) {
             this.global.popupAlert('Data Not Found!');

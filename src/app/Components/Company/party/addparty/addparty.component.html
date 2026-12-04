@@ -38,6 +38,8 @@
                     <mat-option value="Customer">Customer</mat-option>
                     <mat-option value="Supplier">Supplier</mat-option>
                     <mat-option value="Employee">Employee</mat-option>
+                    <mat-option value="Contractor">Contractor</mat-option>
+                    
 
                 </mat-select>
             </mat-form-field>
@@ -83,7 +85,7 @@
             <mat-form-field class="w-100 matSmall" appearance="outline">
                 <mat-label *ngIf="fields.cnic.show">CNIC / Registeration No.</mat-label>
                 <input [disabled]="!fields.cnic.show" [(ngModel)]="partyCNIC"
-                    (keydown)="global.handleNumKeysandMinut($event)" [textMask]="{mask:cnicMask}" maxlength="13"
+                    (keydown)="global.handleNumKeysandMinut($event)" maxlength="13"
                     matInput type="text">
                 <mat-hint>{{partyCNIC.length}} / 13</mat-hint>
             </mat-form-field>
@@ -94,7 +96,7 @@
             <mat-form-field class="w-100 matSmall" appearance="outline">
                 <mat-label *ngIf="fields.mobileNo.show">Mobile no.</mat-label>
                 <input [disabled]="!fields.mobileNo.show" [(ngModel)]="partyMobileno" maxlength="11"
-                    (keydown)="global.handleNumKeysandMinut($event)" [textMask]="{mask:mobileMask}" matInput
+                    (keydown)="global.handleNumKeysandMinut($event)"  matInput
                     type="text">
                 <mat-hint>{{partyMobileno.length}} / 11</mat-hint>
             </mat-form-field>
@@ -106,7 +108,7 @@
             <mat-form-field class="w-100 matSmall" appearance="outline">
                 <mat-label *ngIf="fields.telephoneNo.show">Telephone no.</mat-label>
                 <input [disabled]="!fields.telephoneNo.show" [(ngModel)]="partyTelephoneno" maxlength="10"
-                    (keydown)="global.handleNumKeysandMinut($event)" [textMask]="{mask:telephoneMask}" matInput
+                    (keydown)="global.handleNumKeysandMinut($event)"  matInput
                     type="text">
                 <mat-hint>{{partyTelephoneno.length}} / 10</mat-hint>
             </mat-form-field>

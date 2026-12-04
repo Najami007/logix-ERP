@@ -155,7 +155,6 @@ export class AddMineComponent implements OnInit {
 
     var url = `${environment.mainApi + this.global.miningLink}${insertType}`;
 
-    console.log(url, payload);
     this.app.startLoaderDark();
     this.http.post(url, payload).subscribe(
       {

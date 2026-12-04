@@ -52,6 +52,9 @@ export class VoucherPrintComponent {
   lblPartyName:any = '';
   lblBankReceiptNo:any = '';
 
+  lblEntryUser:any = '';
+  lblApproveUser:any ='';
+
   invoiceDetails: any = [];
 
 
@@ -79,10 +82,11 @@ export class VoucherPrintComponent {
 
     this.http.get(environment.mainApi + this.globalData.accountLink + 'GetSpecificVocherDetail?InvoiceNo=' + invoiceNo).subscribe(
       (Response: any) => {
-        console.log(Response);
         this.invoiceDetails = Response;
         this.lblPartyName = Response[0].partyName;
         this.lblBankReceiptNo = Response[0].bankReceiptNo;
+        this.lblEntryUser = Response[0].entryUser;
+        this.lblApproveUser = Response[0].approveUser;
 
         this.lblRemarks = Response[0].invoiceRemarks;
         // this.lblInvoiceNo = Response[0].invoiceNo;

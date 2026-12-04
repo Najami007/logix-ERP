@@ -46,7 +46,7 @@
                 <span class="col-3 fw-bold">Project:</span>
                 <span class="col-3">{{lblProjectName}}</span>
 
-                <span class="col-3 fw-bold">Refrence No:</span>
+                <span class="col-3 fw-bold">Refrence/Payee:</span>
                 <span class="col-3">{{lblBankReceiptNo }}</span>
 
 
@@ -117,11 +117,25 @@
 
 
         <div class="d-flex justify-content-between mt-5 pt-5">
-            <h5 *ngIf="lblVoucherType == 'CPV' || lblVoucherType == 'BPV'" class="border-bottom border-dark">Received BY
-            </h5>
-            <h5 class="border-bottom border-dark">Created BY</h5>
-            <h5 class="border-bottom border-dark">Approved BY</h5>
-            <h5 class="border-bottom border-dark">Checked BY</h5>
+            
+           
+
+            <div >
+                <h5 class="border-bottom border-dark">Created BY</h5>
+                <h5 class="text-center fw-bold">{{lblEntryUser}}</h5>
+            </div>
+            <div >
+                <h5 class="border-bottom border-dark">Approved BY</h5>
+                <h5 class="text-center fw-bold">{{lblApproveUser}}</h5>
+            </div>
+             <div >
+                <h5 class="border-bottom border-dark">Received BY</h5>
+                <p class="text-center"></p>
+            </div>
+            <!-- <div >
+                <h5 class="border-bottom border-dark">Checked BY</h5>
+                <p class="text-center"></p>
+            </div> -->
         </div>
 
 

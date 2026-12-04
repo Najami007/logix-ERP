@@ -10,6 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { VoucherDetailsComponent } from '../CommonComponent/voucher-details/voucher-details.component';
 import { VoucherPrintComponent } from '../CommonComponent/voucher-print/voucher-print.component';
+import { retry } from 'rxjs';
 
 @Component({
   selector: 'app-voucher2',
@@ -18,6 +19,7 @@ import { VoucherPrintComponent } from '../CommonComponent/voucher-print/voucher-
 })
 export class Voucher2Component implements OnInit {
 
+  curSelectedTabIndex = 0;
 
   disableDate = this.globalData.DisableDateAcc;
 
@@ -110,6 +112,7 @@ export class Voucher2Component implements OnInit {
   ]
 
 
+  btnType = 'Save';
 
   logo: any;
   logo1: any;
@@ -173,10 +176,10 @@ export class Voucher2Component implements OnInit {
   projectList: any = [];
 
 
-    getSupplier() {
+  getSupplier() {
     this.globalData.getPartyList().subscribe(
       (Response) => {
-        this.partyList = Response;
+        this.partyList = Response.filter((e: any) => e.partyType == 'Employee' || e.partyType == 'Contractor'|| e.partyType == 'Transporter');
       }
     )
   }
@@ -271,7 +274,7 @@ export class Voucher2Component implements OnInit {
   /////////////////////////////////////////////////////////////////////
 
   getSavedVoucher() {
-    
+
     var fromDate = this.globalData.dateFormater(this.startDate, '-');
     var toDate = this.globalData.dateFormater(this.endDate, '-');
 
@@ -369,6 +372,7 @@ export class Voucher2Component implements OnInit {
 
 
       var PostData = {
+        InvoiceNo: this.invoiceNo,
         InvoiceDate: this.globalData.dateFormater(this.invoiceDate, '-'),
         RefCOAID: this.refrenceCOA,
         Type: this.vType,
@@ -378,36 +382,58 @@ export class Voucher2Component implements OnInit {
         VoucherDocument: this.VoucherDocument || '-',
         InvoiceDetail: JSON.stringify(this.VoucherData),
         UserID: this.globalData.getUserID(),
-        PartyID:this.partyID,
+        PartyID: this.partyID,
+        PinCode:''
       };
 
-      this.app.startLoaderDark();  ///////////// will start the loader
-      this.http.post(environment.mainApi + this.globalData.accountLink + 'InsertVoucher', PostData).subscribe(
-        (Response: any) => {
-          if (Response.msg == 'Data Saved Successfully') {
-            this.msg.SuccessNotify(Response.msg);
-            this.reset();
-            this.getSavedVoucher();
-
-
-            /////////////////////////will print The invoice after SAve///////////////
-            setTimeout(() => {
-              this.printAfterSave(Response.invNo);
-            }, 1000);
-            this.app.stopLoaderDark();
-
-          } else {
-            this.msg.WarnNotify(Response.msg);
-            this.app.stopLoaderDark();
+      if(this.btnType == 'Update'){
+        this.globalData.openPinCode().subscribe(pin=>{
+          if(pin != ''){
+            PostData.PinCode = pin;
+            this.insert(PostData,'update')
           }
+        })
+      }
+      if(this.btnType == 'Save'){
+        this.insert(PostData,'insert')
+      }
 
-        },
-        (Error) => {
-          this.app.stopLoaderDark();
-          this.msg.WarnNotify('Error Occured');
-        }
-      )
     }
+
+  }
+
+  insert(postData: any,type:any) {
+
+
+    this.app.startLoaderDark();  ///////////// will start the loader
+
+
+    var url = type == 'insert' ? 'InsertVoucher' : 'UpdateVoucher';
+    this.http.post(environment.mainApi + this.globalData.accountLink + url, postData).subscribe(
+      (Response: any) => {
+        if (Response.msg == 'Data Saved Successfully' || Response.msg == 'Data updated successfully' || Response.msg == 'Data updated successfully.') {
+          this.msg.SuccessNotify(Response.msg);
+          this.reset();
+          this.getSavedVoucher();
+
+
+          /////////////////////////will print The invoice after SAve///////////////
+          setTimeout(() => {
+            this.printAfterSave(Response.invNo);
+          }, 1000);
+          this.app.stopLoaderDark();
+
+        } else {
+          this.msg.WarnNotify(Response.msg);
+          this.app.stopLoaderDark();
+        }
+
+      },
+      (Error) => {
+        this.app.stopLoaderDark();
+        this.msg.WarnNotify('Error Occured');
+      }
+    )
 
   }
 
@@ -506,6 +532,113 @@ export class Voucher2Component implements OnInit {
   }
 
 
+
+  EditVoucher(item: any) {
+    this.btnType = "Update";
+    this.invoiceNo = item.invoiceNo;
+    this.vType = item.type;
+
+    this.getRefCoa();
+
+    this.invoiceDate = new Date(item.invoiceDate);
+    this.refrenceCOA = item.refCOAID;
+    this.narration = item.invoiceRemarks;
+    this.projectID = item.projectID,
+      this.bankReceiptNo = item.bankReceiptNo;
+    this.partyID = item.partyID;
+    this.getVoucherDetail(item.invoiceNo).subscribe({
+      next: (Response: any) => {
+        if (Response && Response.length > 0) {
+
+          this.VoucherData = [];
+
+          Response.forEach((e: any) => {
+
+            switch (item.type) {
+
+              case 'CPV':
+              case 'BPV':
+
+                if (Number(e.debit) > 0) {
+                  // Insert Debit Row
+                  this.VoucherData.push({
+                    COAID: e.coaid,
+                    title: e.coaTitle,
+                    Debit: e.debit,
+                    Credit: e.credit,
+                    DetailNarration: e.detailNarration
+                  });
+                }
+
+                // Store Credit Row COAID in refCoaID
+                if (Number(e.credit) > 0) {
+                  this.refrenceCOA = e.coaid;
+                }
+
+                break;
+
+              case 'CRV':
+              case 'BRV':
+
+                if (Number(e.credit) > 0) {
+                  // Insert Credit Row
+                  this.VoucherData.push({
+                    COAID: e.coaid,
+                    title: e.coaTitle,
+                    Debit: e.debit,
+                    Credit: e.credit,
+                    DetailNarration: e.detailNarration
+                  });
+                }
+
+                // Store Debit Row COAID in refCoaID
+                if (Number(e.debit) > 0) {
+                  this.refrenceCOA = e.coaid;
+                }
+
+                break;
+
+              case 'JV':
+
+                // Insert all rows
+                this.VoucherData.push({
+                  COAID: e.coaid,
+                  title: e.coaTitle,
+                  Debit: e.debit,
+                  Credit: e.credit,
+                  DetailNarration: e.detailNarration
+                });
+
+                break;
+
+            }
+
+          });
+          this.changeTab(0);
+          this.getTotal();
+        }
+      },
+      error: (error: any) => {
+        console.log(error);
+        this.msg.WarnNotify("Error Occured While Getting Detail");
+      }
+
+    });
+  }
+
+  changeTab(tabNum: any) {
+    this.curSelectedTabIndex = tabNum;
+
+  }
+
+  getVoucherDetail(invoiceNo: any) {
+    var url = `${environment.mainApi + this.globalData.accountLink}GetSpecificVocherDetail?InvoiceNo=${invoiceNo}`;
+
+
+    return this.http.get(url).pipe(retry(3));
+
+  }
+
   //////////////////////////////////////////////
 
   DeleteVoucher(row: any) {
@@ -587,7 +720,6 @@ export class Voucher2Component implements OnInit {
   ///////////////////////////////////////////////////
 
   printBill(row: any) {
-    console.log(row,'saved Row')
     this.printVoucher.printBill(row);
     // this.lblInvoiceNo = row.invoiceNo;
     // this.lblInvoiceDate = row.invoiceDate;
@@ -655,7 +787,7 @@ export class Voucher2Component implements OnInit {
           if (printFlag) {
 
             setTimeout(() => {
-                this.globalData.printData('#afterSavePrint');
+              this.globalData.printData('#afterSavePrint');
             }, 200);
           }
         }
@@ -681,6 +813,8 @@ export class Voucher2Component implements OnInit {
 
   ////////////////////////////////////////////////////////
   reset() {
+    this.invoiceNo = '';
+    this.btnType = 'Save';
     this.vType = '';
     this.invoiceDate = new Date();
     this.refrenceCOA = 0;

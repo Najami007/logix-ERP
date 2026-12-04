@@ -176,7 +176,6 @@ export const environment = {
  // mainApi: 'https://apimhmenclave.logixerpsoft.com/'   ///// Mehria Enclave Live
  // mainApi: 'https://apipunjabmeatshop.logixerpsoft.com/'   ///// Mehria Enclave Live
 
- // mainApi: 'https://apimehriacrushplant.logixerpsoft.com/'   ///// Mehria Crush Plant
 
 
 

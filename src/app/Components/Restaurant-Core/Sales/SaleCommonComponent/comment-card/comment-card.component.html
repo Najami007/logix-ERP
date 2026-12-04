@@ -26,7 +26,7 @@
             </mat-form-field>
             <mat-form-field class="matSmall w-50" appearance="outline">
                 <mat-label>Mobile</mat-label>
-                <input matInput maxlength="12" name="Mobile" [textMask]="{mask:mobileMask}"
+                <input matInput maxlength="12" name="Mobile" 
                     (keyup)="global.handleNumKeys($event)" type="text" [(ngModel)]="CusContactNo">
                 <mat-hint>{{CusContactNo.length}} / 12</mat-hint>
             </mat-form-field>

@@ -205,7 +205,6 @@ export class ParentLedgerReportComponent {
 
     this.tableData = [];
     this.app.startLoaderDark();
-    console.log(url);
     this.http.get(url).subscribe(
         (Response: any) => {
           if (Response.length == 0 || Response == null) {

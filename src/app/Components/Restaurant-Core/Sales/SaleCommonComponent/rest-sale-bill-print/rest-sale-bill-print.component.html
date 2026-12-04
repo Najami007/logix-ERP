@@ -3,7 +3,7 @@
 <div id="printRestBill" *ngIf="!gstFeature">
     <div class="text-center d-flex flex-column">
 
-        <div *ngIf="showCompanyLogo" class="justify-content-center">
+        <div *ngIf="showCompanyLogo" class="d-flex justify-content-center">
             <img [src]="companyLogo" [height]="logoHeight" [width]="logoWidth">
         </div>
 
@@ -321,7 +321,7 @@
 
             <table class="w-100 mt-2 " style="font-size: 10px;">
                 <tbody class="fw-bold">
-                    <tr class="text-center" *ngIf="gstFeature">
+                    <tr class="text-center" *ngIf="gstFeature" >
                         <td id="output" class="d-none"></td>
                         <td id="qrCode" class="qr-code-generator" width="40%" rowspan="6"
                             style="border: 0px solid black;"></td>

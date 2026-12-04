@@ -11,7 +11,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ProductImgComponent } from 'src/app/Components/Inventory/product/product-img/product-img.component';
 import { PincodeComponent } from 'src/app/Components/User/pincode/pincode.component';
 
-import * as $ from 'jquery';
+import $ from 'jquery';
 
 import { CookieService } from 'ngx-cookie-service';
 import { ConfirmationAlertComponent } from 'src/app/Components/Common/confirmation-alert/confirmation-alert.component';

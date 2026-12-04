@@ -85,9 +85,6 @@ export class PartyComponent implements OnInit {
 
 
   getParty() {
-
-
-
     this.globalData.getPartyList().subscribe(
       (Response) => {
         this.partyData = [];
@@ -103,7 +100,6 @@ export class PartyComponent implements OnInit {
         }
           this.partyData = Response.filter((e: any) => e.partyType == this.srPartyType);
         this.loadingBar = 'Stop';
-
       }
     )
 

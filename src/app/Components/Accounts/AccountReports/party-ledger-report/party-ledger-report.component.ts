@@ -101,7 +101,7 @@ export class PartyLedgerReportComponent {
   getPartyList() {
     this.globalData.getPartyList().subscribe(
       (Response) => {
-        this.partyList = Response;
+        this.partyList = Response.filter((e: any) => e.partyType == 'Employee' || e.partyType == 'Contractor'|| e.partyType == 'Transporter');
       }
     )
   }
@@ -187,7 +187,7 @@ export class PartyLedgerReportComponent {
       this.msg.WarnNotify('Select Chart Of Account Title');
       return;
     }
-    if(this.partyID == 0 || this.partyID == undefined){
+    if (this.partyID == 0 || this.partyID == undefined) {
       this.msg.WarnNotify('Select Party');
       return;
     }
@@ -218,7 +218,6 @@ export class PartyLedgerReportComponent {
         ${startDate}&todate=${endDate}&projectID=${this.projectID}&PartyID=${this.partyID}`;
     this.http.get(url).subscribe(
       (Response: any) => {
-        console.log(Response);
         if (Response.length == 0 || Response == null) {
           this.globalData.popupAlert('Data Not Found!');
           this.app.stopLoaderDark();

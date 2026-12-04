@@ -365,8 +365,6 @@ export class MineIssuanceComponent implements OnInit {
 
     var url = `${environment.mainApi + this.global.miningLink}${insertType}`;
 
-    console.log(url, payload);
-
     this.http.post(url, payload).subscribe(
       {
         next: (Response: any) => {
