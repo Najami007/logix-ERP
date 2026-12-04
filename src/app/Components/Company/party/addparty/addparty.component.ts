@@ -177,10 +177,7 @@ export class AddpartyComponent implements OnInit {
       this.msg.WarnNotify("Select The City");
       return;
     }
-    if (this.partyCNIC.length > 1 && this.partyCNIC.length < 13) {
-      this.msg.WarnNotify("Please Enter the Valid CNIC No.");
-      return;
-    }
+   
     if (this.partyMobileno.length > 1 && this.partyMobileno.length < 11) {
       this.msg.WarnNotify("Please Enter the Valid Mobile NO.");
       return;
