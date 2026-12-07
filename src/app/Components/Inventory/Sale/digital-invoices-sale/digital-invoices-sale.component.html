@@ -24,7 +24,7 @@
 
                         <mat-form-field appearance="outline" *ngIf="disableDate" class="w-100 matSmall">
                             <mat-label>Invoice Date</mat-label>
-                            <input [(ngModel)]="invoiceDate" readonly="true" matInput type="text" name="voucherDate"
+                            <input [(ngModel)]="InvDate" readonly="true" matInput type="text" name="voucherDate"
                                 [matDatepicker]="voucherDate">
                             <mat-datepicker-toggle matSuffix [for]="voucherDate"></mat-datepicker-toggle>
                             <mat-datepicker #voucherDate></mat-datepicker>
@@ -56,8 +56,8 @@
 
                         <mat-form-field appearance="outline" class="w-100 matSmall">
                             <mat-label>Scenario</mat-label>
-                            <mat-select [disabled]="tableDataList.length > 0" [(ngModel)]="scenarioID" (selectionChange)="onScenarioSelect()" #Scenario
-                                name="scenario">
+                            <mat-select [disabled]="tableDataList.length > 0" [(ngModel)]="scenarioID"
+                                (selectionChange)="onScenarioSelect()" #Scenario name="scenario">
                                 <mat-option><ngx-mat-select-search #scenarioSearch [placeholderLabel]="'Search...'"
                                         [noEntriesFoundLabel]="'Not found'"></ngx-mat-select-search></mat-option>
                                 <mat-option *ngFor="let item of diScenarioList |filter:scenarioSearch.value "
@@ -217,10 +217,10 @@
                         1. Search (Code / Search with Name)
                     </label> -->
 
-                     <div class="position-relative">
+                    <div class="position-relative">
                         <div class="input-group">
-                            <input class="form-control form-control-lg searchProduct" [disabled]="!scenarioID" id="psearchProduct"
-                                placeholder="Search by code or name..." [(ngModel)]="PBarcode"
+                            <input class="form-control form-control-lg searchProduct" [disabled]="!scenarioID"
+                                id="psearchProduct" placeholder="Search by code or name..." [(ngModel)]="PBarcode"
                                 (keydown)="this.changeFocus($event,'.prodRow');searchByCode($event);focusto('#cash',$event);"
                                 (focus)="rowFocused = -1" autofocus autocomplete="off" accesskey="b">
 
@@ -350,7 +350,7 @@
                                 {{item.discInP
                                 |number:'1.0-3'}}</td>
 
-                            <td class=" cursorPointer" >{{((item.salePrice +
+                            <td class=" cursorPointer">{{((item.salePrice +
                                 (item.salePrice * (item.gst / 100)) ) *
                                 item.quantity)-(item.discInR * item.quantity)|number:'1.0-3'}}</td>
                             <!-- <td class="text-end">{{item.quantity * item.salePrice |number:'1.0-3'}}</td> -->
@@ -435,21 +435,13 @@
                             number:'1.0-1'}}</b></h2>
                 </div>
 
-                <mat-form-field appearance="outline" *ngIf="disableDate" class="w-100 matSmall">
-                    <mat-label>Invoice Date</mat-label>
-                    <input [(ngModel)]="InvDate" readonly="true" matInput type="text" name="voucherDate"
-                        [matDatepicker]="voucherDate">
-                    <mat-datepicker-toggle matSuffix [for]="voucherDate"></mat-datepicker-toggle>
-                    <mat-datepicker #voucherDate></mat-datepicker>
-                </mat-form-field>
                 <mat-form-field appearance="outline" class="col-lg-6 pe-1 matSmall">
                     <mat-label>Customer Name</mat-label>
                     <input type="text" matInput [(ngModel)]="customerName" />
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-lg-6 w-50 matSmall">
                     <mat-label>Customer Mobile</mat-label>
-                    <input matInput type="text" maxlength="12" 
-                        [(ngModel)]="customerMobileno" />
+                    <input matInput type="text" maxlength="12" [(ngModel)]="customerMobileno" />
                     <mat-hint class="w-100 text-end fw-bold text-secondary">{{customerMobileno.length}} /
                         12</mat-hint>
                 </mat-form-field>

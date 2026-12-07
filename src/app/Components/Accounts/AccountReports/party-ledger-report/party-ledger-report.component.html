@@ -10,8 +10,7 @@
                  
                     <mat-form-field class="col-md-3 matSmall" appearance="outline">
                             <mat-label>Party </mat-label>
-                            <mat-select id="party"  [(ngModel)]="partyID"
-                                (selectionChange)="onCoaChange()" name="partyList" >
+                            <mat-select id="party"  [(ngModel)]="partyID" name="partyList" >
                                 <mat-option><ngx-mat-select-search #searchParty
                                         [placeholderLabel]="'Search...'"
                                         [noEntriesFoundLabel]="'Not found'"></ngx-mat-select-search></mat-option>
@@ -26,8 +25,9 @@
                     <mat-select [(ngModel)]="coaID" name="coaTitle" (selectionChange)="onCoaChange()">
                         <mat-option><ngx-mat-select-search [(ngModel)]="txtSearch" [placeholderLabel]="'Search...'"
                                 [noEntriesFoundLabel]="'Not found'" name="search"></ngx-mat-select-search></mat-option>
+                         <mat-option [value]="0">ALL</mat-option>       
                         <mat-option *ngFor="let item of CoaList | filter:txtSearch | slice:0:20 "
-                            value="{{item.coaID}}">{{item.coaTitle}}- ({{item.accountCode}})</mat-option>
+                            [value]="item.coaID">{{item.coaTitle}}- ({{item.accountCode}})</mat-option>
                     </mat-select>
                 </mat-form-field>
 
@@ -39,7 +39,7 @@
                         <mat-option [value]="0">All</mat-option>
 
                         <mat-option *ngFor="let item of projectList|filter:projectSearch "
-                            value="{{item.projectID}}">{{item.projectTitle}}</mat-option>
+                            [value]="item.projectID">{{item.projectTitle}}</mat-option>
                     </mat-select>
                 </mat-form-field>
 

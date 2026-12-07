@@ -411,6 +411,7 @@ export class GlobalDataModule implements OnInit {
   AutoEnterCashFeature = this.getFeature('AutoEnterCash');
   MinusDiscountFeature = this.getFeature('MinusDiscount');
   moduleWiseNavigationFeature = this.getFeature('moduleWiseNavigation');
+  disableCPFeature = this.getFeature('disableCP');
   refreshFeatures() {
     this.discFeature = this.getFeature('Discount');
     this.BookerFeature = this.getFeature('Booker');
@@ -500,6 +501,7 @@ export class GlobalDataModule implements OnInit {
     this.AutoEnterCashFeature = this.getFeature('AutoEnterCash');
     this.MinusDiscountFeature = this.getFeature('MinusDiscount');
     this.moduleWiseNavigationFeature = this.getFeature('moduleWiseNavigation');
+    this.disableCPFeature = this.getFeature('disableCP');
   }
 
 

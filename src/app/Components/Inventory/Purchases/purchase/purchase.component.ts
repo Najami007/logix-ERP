@@ -50,6 +50,7 @@ export class PurchaseComponent implements OnInit {
   uomPurchaseFeature = this.global.uomPurchaseFeature;
   SteelTypeFeature = this.global.SteelTypeFeature;
   MinusDiscountFeature = this.global.MinusDiscountFeature;
+  disableCPFeature = this.global.disableCPFeature;
 
 
 
@@ -73,7 +74,6 @@ export class PurchaseComponent implements OnInit {
       this.companyProfile = data;
       this.cmpBranchID = data[0].branchID;
     });
-
 
 
   }

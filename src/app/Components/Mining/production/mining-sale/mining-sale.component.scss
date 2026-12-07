@@ -381,7 +381,7 @@
 /* ---------- Saved invoices filters ---------- */
 .filters {
   display: grid;
-  grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) minmax(260px, 1.2fr) auto;
+  grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) minmax(260px, 1.2fr) minmax(260px, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
@@ -550,15 +550,18 @@
 
 
 .party-filter {
-  width: 220px;
+  width: 200px !important;
+}
+.status-filter{
+  width: 200px !important;
 }
 
 
 @media (max-width: 899px) {
 
-  .party-filter,
+  .party-filter,.status-filter,
   .filters .range {
-    flex: 1 1 100%;
+    flex: 1 1 1 100%;
     width: auto;
   }
 }

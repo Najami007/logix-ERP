@@ -46,7 +46,7 @@ export class InvrptprodwiseComponent implements OnInit {
     this.global.setHeaderTitle('Product In Out History');
     this.getUsers();
     this.getReportTypes();
-
+    this.getLocation();
   }
 
 
@@ -61,6 +61,16 @@ export class InvrptprodwiseComponent implements OnInit {
 
           this.productList.sort((a: any, b: any) => b.indexNo - a.indexNo);
         }
+      }
+    )
+  }
+  locationID:any = 0
+  locationList:any = [];
+
+  getLocation() {
+    this.http.get(environment.mainApi + this.global.inventoryLink + 'getlocation').subscribe(
+      (Response: any) => {
+        this.locationList = Response;
       }
     )
   }
@@ -203,7 +213,7 @@ export class InvrptprodwiseComponent implements OnInit {
     var startDate = this.global.dateFormater(this.fromDate, '');
     var toDate = this.global.dateFormater(this.toDate, '');
     var url = `GetSingleProductLedger_16?reqPID=${this.productID}&reqUID=${this.userID}
-    &FromDate=${startDate}&ToDate=${toDate}&FromTime=${this.fromTime}&ToTime=${this.toTime}`
+    &FromDate=${startDate}&ToDate=${toDate}&FromTime=${this.fromTime}&ToTime=${this.toTime}&locationID=${this.locationID}`;
 
     this.app.startLoaderDark();
     this.http.get(environment.mainApi + this.global.inventoryLink + url).subscribe(

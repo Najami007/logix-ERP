@@ -267,6 +267,7 @@
                                     (input)="global.handleInputChange($event);getTotal();onFieldsUpdate('tcp',item)"
                                     (keydown)="this.handleUpdown(item,$event,'.tcp',index)"
                                     (keyup)="showImg(item);rowFocused = index;"
+                                      [disabled]="disableCPFeature"
                                     class="tcp{{index}} text-center amtInput" style="width: 80px;"></td>
 
 
@@ -276,6 +277,7 @@
                                     (input)="global.handleInputChange($event,getTotal());onFieldsUpdate('dp',item)"
                                     (keydown)="this.handleUpdown(item,$event,'.discP',index)"
                                     (keyup)="showImg(item);rowFocused = index;"
+                                    [disabled]="disableCPFeature"
                                     class="discP{{index}} text-center amtInput" style="width: 80px;"></td>
 
 
@@ -284,6 +286,7 @@
                                     (input)="global.handleInputChange($event);getTotal();onFieldsUpdate('dR',item);"
                                     (keydown)="this.handleUpdown(item,$event,'.discR',index);"
                                     (keyup)="showImg(item);rowFocused = index;"
+                                    [disabled]="disableCPFeature"
                                     class="discR{{index}} text-center amtInput" style="width: 80px;"></td>
 
                             <td class="text-center" *ngIf="DetailedPurchaseFeature"><input type="text"
@@ -291,13 +294,16 @@
                                     (input)="global.handleInputChange($event);getTotal();onFieldsUpdate('gst',item);"
                                     (keydown)="this.handleUpdown(item,$event,'.gst',index);"
                                     (keyup)="showImg(item);rowFocused = index;"
+                                      [disabled]="disableCPFeature"
                                     class="gst{{index}} text-center amtInput" style="width: 80px;"></td>
 
                             <td class="text-center" *ngIf="DetailedPurchaseFeature"><input type="text"
                                     [(ngModel)]="item.et" min="0" draggable="false" dropzone="false"
                                     (input)="global.handleInputChange($event);getTotal();onFieldsUpdate('et',item);"
                                     (keydown)="this.handleUpdown(item,$event,'.et',index);"
-                                    (keyup)="showImg(item);rowFocused = index;" class="et{{index}} text-center amtInput"
+                                    (keyup)="showImg(item);rowFocused = index;"
+                                    [disabled]="disableCPFeature"
+                                     class="et{{index}} text-center amtInput"
                                     style="width: 80px;"></td>
 
 
@@ -307,7 +313,9 @@
                                     draggable="false"
                                     (input)="global.handleInputChange($event);getTotal();onFieldsUpdate('cp',item)"
                                     (keydown)="this.handleUpdown(item,$event,'.cp',index);"
-                                    (keyup)="showImg(item);rowFocused = index" class="cp{{index}} text-center amtInput"
+                                    (keyup)="showImg(item);rowFocused = index"
+                                    [disabled]="disableCPFeature"
+                                     class="cp{{index}} text-center amtInput"
                                     style="width: 80px;">
                             </td>
 
@@ -317,7 +325,9 @@
                                     draggable="false"
                                     (input)="global.handleInputChange($event);getTotal();"
                                     (keydown)="this.handleUpdown(item,$event,'.sp',index);"
-                                    (keyup)="showImg(item);rowFocused = index" class="sp{{index}} text-center amtInput"
+                                    (keyup)="showImg(item);rowFocused = index"
+                                    [disabled]="disableCPFeature"
+                                     class="sp{{index}} text-center amtInput"
                                     style="width: 80px;">
                             </td>
 

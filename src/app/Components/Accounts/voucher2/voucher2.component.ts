@@ -179,7 +179,7 @@ export class Voucher2Component implements OnInit {
   getSupplier() {
     this.globalData.getPartyList().subscribe(
       (Response) => {
-        this.partyList = Response.filter((e: any) => e.partyType == 'Employee' || e.partyType == 'Contractor'|| e.partyType == 'Transporter');
+        this.partyList = Response; //.filter((e: any) => e.partyType == 'Employee' || e.partyType == 'Contractor'|| e.partyType == 'Transporter');
       }
     )
   }

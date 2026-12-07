@@ -13,7 +13,7 @@ export const environment = {
 
   //mainApi: 'http://192.168.100.37:1000/',
   // mainApi: 'http://localhost:5000/', 
-   mainApi: 'http://localhost:8060/',         /////////// system own published API
+  // mainApi: 'http://localhost:8060/',         /////////// system own published API
   // mainApi: 'http://localhost:8070/',        
   //mainApi: 'http://10.73.14.19:8060/',    
   // mainApi: 'http://192.168.160.98:8060/',  ////////// live Server Dani System
@@ -170,7 +170,7 @@ export const environment = {
  // mainApi: 'http://159.69.174.21:2055/',   /////// Lasani Traders
 
 
- // mainApi: 'https://apimehriaStoneCrusher.logixerpsoft.com/'   ///// Mehria Crush PPlant
+  mainApi: 'https://apimehriaStoneCrusher.logixerpsoft.com/'   ///// Mehria Crush PPlant
   
  
  // mainApi: 'https://apimhmenclave.logixerpsoft.com/'   ///// Mehria Enclave Live

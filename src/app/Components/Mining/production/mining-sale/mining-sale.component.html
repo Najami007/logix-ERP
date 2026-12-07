@@ -45,7 +45,8 @@
                                             [noEntriesFoundLabel]="'Not found'"></ngx-mat-select-search></mat-option>
                                     <mat-option [value]="0">Cash Customer</mat-option>
                                     <mat-option *ngFor="let item of parties |filter:customerSearch.value | slice:0:25 "
-                                        [value]="item.partyID">{{item.partyName}}</mat-option> </mat-select>
+                                        [value]="item.partyID">{{item.partyName}}
+                                        <small>({{item.partyType}})</small></mat-option> </mat-select>
                             </mat-form-field>
 
                             <!-- <mat-form-field appearance="outline" class="matSmall">
@@ -348,8 +349,8 @@
             <div class="page">
                 <section class="card">
 
-                    <div class="filters">
-                        <mat-form-field appearance="outline" class="search matSmall" subscriptSizing="dynamic">
+                    <div class="filters row">
+                        <mat-form-field appearance="outline" class="col-md-3 matSmall" subscriptSizing="dynamic">
 
                             <mat-label>Search</mat-label>
 
@@ -363,7 +364,7 @@
                             </button>
                         </mat-form-field>
 
-                        <mat-form-field appearance="outline" class="party-filter matSmall" subscriptSizing="dynamic">
+                        <mat-form-field appearance="outline" class="col-md-3 matSmall" subscriptSizing="dynamic">
                             <mat-label>Party</mat-label>
                             <mat-select [ngModel]="filterPartyID"
                                 (ngModelChange)="filterPartyID = $event; applyFilters()">
@@ -372,12 +373,21 @@
                                 <mat-option [value]="0">All</mat-option>
                                 <mat-option *ngFor="let option of parties | filter:partyFilterSearch.value"
                                     [value]="option.partyID">
-                                    {{ option.partyName }}
+                                    {{ option.partyName }} <small>({{option.partyType}})</small>
                                 </mat-option> </mat-select>
                         </mat-form-field>
 
+                        <mat-form-field appearance="outline" class="col-md-2 matSmall" subscriptSizing="dynamic">
+                            <mat-label>Status</mat-label>
+                            <mat-select [(ngModel)]="filterApproveStatus" (ngModelChange)="applyFilters()">
+                                <mat-option [value]="0">All</mat-option>
+                                <mat-option [value]="true">True</mat-option>
+                                <mat-option [value]="false">False</mat-option>
+                            </mat-select>
+                        </mat-form-field>
 
-                        <mat-form-field appearance="outline" class="range matSmall" subscriptSizing="dynamic">
+
+                        <mat-form-field appearance="outline" class="col-md-2 matSmall" subscriptSizing="dynamic">
 
                             <mat-label>Date range</mat-label>
 
@@ -395,9 +405,11 @@
                             <mat-date-range-picker #rangePicker></mat-date-range-picker>
                         </mat-form-field>
 
-                        <button mat-stroked-button type="button" (click)="clearFilters()" [disabled]="!hasFilters">
-                            Clear filters
-                        </button>
+                        <div class="col-md-2">
+                            <button mat-stroked-button type="button" (click)="clearFilters()" [disabled]="!hasFilters">
+                                Clear filters
+                            </button>
+                        </div>
                     </div>
 
                     <div class="table-wrap">

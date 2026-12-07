@@ -145,7 +145,12 @@ export class MiningSaleComponent implements OnInit {
   }
 
   getPartyList() {
-    this.global.getCustomerList().subscribe((data: any) => { this.parties = data; });
+    this.global.getPartyList().subscribe((data: any) => {
+      if (data.length > 0) {
+        this.parties = data.filter((e: any) => e.partyType == 'Customer' || e.partyType == 'Supplier' || e.partyType == 'Transporter');
+      }
+    })
+    // this.global.getCustomerList().subscribe((data: any) => { this.parties = data; });
   }
 
 
@@ -173,6 +178,7 @@ export class MiningSaleComponent implements OnInit {
   }
 
   filterPartyID: any = 0;
+  filterApproveStatus: any = 0;
 
   clearFilters(): void {
     this.invoiceSearch = '';
@@ -234,10 +240,10 @@ export class MiningSaleComponent implements OnInit {
 
   onPaymentTypeChange() {
     const total = this.invoiceGrandTotal(this.model);
-     if (this.model.paymentType === 'Bank') {
+    if (this.model.paymentType === 'Bank') {
       this.model.cashAmount = 0;
       this.model.bankAmount = total;
-    }else  {
+    } else {
       this.model.bankCoaID = 0;
       this.model.bankAmount = 0;
       this.model.cashAmount = 0;
@@ -286,20 +292,20 @@ export class MiningSaleComponent implements OnInit {
   }
 
   get royaltyAmount(): number {
-  return this.model.productDetail.length > 0 && this.royaltyFlag
-    ? this.model.royaltyCharges || 0
-    : 0;
-}
-get leaseAmount(): number {
-  return this.model.productDetail.length > 0 && this.leaseFlag
-    ? this.model.leaseCharges || 0
-    : 0;
-}
-get exciseAmount(): number {
-  return this.model.productDetail.length > 0 && this.exciseTaxFlag
-    ? this.model.exciseCharges || 0
-    : 0;
-}
+    return this.model.productDetail.length > 0 && this.royaltyFlag
+      ? this.model.royaltyCharges || 0
+      : 0;
+  }
+  get leaseAmount(): number {
+    return this.model.productDetail.length > 0 && this.leaseFlag
+      ? this.model.leaseCharges || 0
+      : 0;
+  }
+  get exciseAmount(): number {
+    return this.model.productDetail.length > 0 && this.exciseTaxFlag
+      ? this.model.exciseCharges || 0
+      : 0;
+  }
 
   invoiceGrandTotal(inv: SaleInvoice): number {
 
@@ -374,15 +380,18 @@ get exciseAmount(): number {
   tmpProductDetailList: any = [];
   applyFilters(): void {
 
-
-
     this.savedDataList = this.tmpSavedDataList.filter((e: any) => {
-      const partyMatch = !this.filterPartyID || e.partyID === this.filterPartyID;
-      return partyMatch;
+
+      const partyMatch =
+        !this.filterPartyID || e.partyID == this.filterPartyID;
+
+      const statusMatch =
+        this.filterApproveStatus === 0 ||
+        String(e.approvedStatus) === String(this.filterApproveStatus);
+
+      return partyMatch && statusMatch;
     });
-
   }
-
 
   toggleExpanded(record: any): void {
     this.expandedId = this.expandedId === record.invBillNo ? null : record.invBillNo ?? null;

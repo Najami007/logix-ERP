@@ -5,16 +5,13 @@ import { Router } from '@angular/router';
 import { AppComponent } from 'src/app/app.component';
 import { GlobalDataModule } from 'src/app/Shared/global-data/global-data.module';
 import { NotificationService } from 'src/app/Shared/service/notification.service';
-import { SaleBillPrintComponent } from '../SaleComFiles/sale-bill-print/sale-bill-print.component';
 import Swal from 'sweetalert2';
-import { AddpartyComponent } from 'src/app/Components/Company/party/addparty/addparty.component';
 import { environment } from 'src/environments/environment.development';
 import { EditQtyModalComponent } from '../garment-sale/edit-qty-modal/edit-qty-modal.component';
 import { PaymentMehtodComponent } from '../SaleComFiles/payment-mehtod/payment-mehtod.component';
 import { SaleBillDetailComponent } from 'src/app/Components/Restaurant-Core/Sales/sale1/sale-bill-detail/sale-bill-detail.component';
 import { DigitalInvoicePrintComponent } from '../SaleComFiles/digital-invoice-print/digital-invoice-print.component';
 import { ASSETS } from 'src/assets/Constants/assets';
-import { error } from 'jquery';
 
 @Component({
   selector: 'app-digital-invoices-sale',
@@ -192,6 +189,7 @@ export class DigitalInvoicesSaleComponent implements OnInit {
   bookerID = 0;
   AdvTaxValue = 0;
   AdvTaxAmount = 0;
+
 
 
   qtyTotal = 0;
@@ -1232,7 +1230,6 @@ export class DigitalInvoicesSaleComponent implements OnInit {
         UserID: this.global.getUserID(),
         ScenarioId: this.scenarioID
       }
-
       if (this.global.SubscriptionExpired()) {
         Swal.fire({
           title: 'Alert!',

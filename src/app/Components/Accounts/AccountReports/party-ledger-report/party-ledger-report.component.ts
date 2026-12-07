@@ -60,7 +60,7 @@ export class PartyLedgerReportComponent {
   }
 
   projectSearch: any;
-  coaID: any;
+  coaID: any = 0;
   projectID: number = 0;
   projectName: any;
   startDate = new Date();
@@ -101,7 +101,7 @@ export class PartyLedgerReportComponent {
   getPartyList() {
     this.globalData.getPartyList().subscribe(
       (Response) => {
-        this.partyList = Response.filter((e: any) => e.partyType == 'Employee' || e.partyType == 'Contractor'|| e.partyType == 'Transporter');
+        this.partyList = Response ; //.filter((e: any) => e.partyType == 'Employee' || e.partyType == 'Contractor'|| e.partyType == 'Transporter');
       }
     )
   }
@@ -183,10 +183,10 @@ export class PartyLedgerReportComponent {
 
   getLedgerReport(param: any) {
 
-    if (this.coaID == '' || this.coaID == undefined) {
-      this.msg.WarnNotify('Select Chart Of Account Title');
-      return;
-    }
+    // if (this.coaID == '' || this.coaID == undefined) {
+    //   this.msg.WarnNotify('Select Chart Of Account Title');
+    //   return;
+    // }
     if (this.partyID == 0 || this.partyID == undefined) {
       this.msg.WarnNotify('Select Party');
       return;
@@ -208,8 +208,8 @@ export class PartyLedgerReportComponent {
     }
 
     /////////////////// finding the coaTitle from coalist by coaID////////
-    var curRow = this.CoaList.find((e: any) => e.coaID == this.coaID);
-    this.curCOATitle = curRow.coaTitle;
+    var curRow = this.CoaList.filter((e: any) => e.coaID == this.coaID) ;
+    this.curCOATitle =  this.coaID > 0 ? curRow[0].coaTitle : 'ALL';
     /////////////////////////////////////////////////
 
     this.tableData = [];
