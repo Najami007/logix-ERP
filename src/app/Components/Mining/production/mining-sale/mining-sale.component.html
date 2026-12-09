@@ -40,7 +40,7 @@
 
                             <mat-form-field appearance="outline" class="matSmall">
                                 <mat-label>Party</mat-label>
-                                <mat-select name="partyID" [(ngModel)]="model.partyID" required>
+                                <mat-select name="partyID" [(ngModel)]="model.partyID" required (selectionChange)="onPartySelected()">
                                     <mat-option><ngx-mat-select-search #customerSearch [placeholderLabel]="'Search...'"
                                             [noEntriesFoundLabel]="'Not found'"></ngx-mat-select-search></mat-option>
                                     <mat-option [value]="0">Cash Customer</mat-option>

@@ -1,0 +1,258 @@
+<div class="recipe-log-container">
+
+    <!-- Header -->
+    <div class="log-header">
+        <div>
+            <h2>Recipe Edit History</h2>
+            <p>Track all changes made to recipe ingredients.</p>
+        </div>
+
+        <!-- <div class="total-records">
+            <span>Total Edits</span>
+
+            <strong>
+                <span>Dine In: {{ totalEdits }}</span>
+                <span>Other: {{ otherTotalEdits }}</span>
+            </strong>
+        </div> -->
+        <button mat-raised-button color="primary" (click)="printRecipeLog()">
+            <mat-icon>print</mat-icon>
+            Print History
+        </button>
+    </div>
+
+
+
+    <div class="print-log">
+        <!-- Table -->
+
+         <div class="recipe-section-title">
+                    <h3><small>Recipe Title: </small>{{recipeTitle}}</h3>
+                </div>
+
+
+        <div class="row g-3">
+
+            <!-- DINE IN -->
+            <div [ngClass]="OtherDataGroups.length > 0 ? 'col-lg-6 col-12' : 'col-12'">
+
+                <div class="history-section-title">
+                    <h3>Dine In</h3>
+                    <span>{{ totalEdits }} Edits</span>
+                </div>
+
+                <div *ngFor="let group of DataGroups; let i = index" class="edit-group">
+
+                    <!-- Edit Header -->
+                    <div class="edit-group-header">
+
+                        <div class="edit-heading">
+                            <span class="edit-number">Edit #{{ group.editNo }}</span>
+
+                            <strong>
+                                {{ group.editedOn | date:'dd-MMM-yyyy' }}
+                            </strong>
+
+                            <small>
+                                {{ group.editedOn | date:'hh:mm a' }}
+                            </small>
+                        </div>
+
+                        <div class="edit-user">
+                            <span>Edited By:</span>
+                            <span>{{ group.userName || 'Unknown' }}</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Edit Details -->
+                    <div class="table-responsive">
+
+                        <table class="table recipe-log-table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product / Ingredient</th>
+                                    <th class="text-end">Previous Qty</th>
+                                    <th class="text-end">Edited Qty</th>
+                                    <th class="text-center">Change</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr *ngFor="let item of group.items; let j = index">
+
+                                    <td>{{ j + 1 }}</td>
+
+                                    <td>
+                                        <div class="product-info">
+                                            <strong>
+                                                {{ item.productTitle || '-' }}
+                                            </strong>
+                                        </div>
+                                    </td>
+
+                                    <td class="text-end quantity">
+                                        {{ item.oldQuantity == null ? '-' : (item.oldQuantity | number:'1.0-3') }}
+                                    </td>
+
+                                    <td class="text-end quantity edited-quantity">
+                                        {{ item.newQuantity == null ? '-' : (item.newQuantity | number:'1.0-3') }}
+                                    </td>
+
+                                    <td class="text-center">
+                                        <span class="change-badge" [ngClass]="getDifferenceClass(item)">
+
+                                            {{ getDifferenceLabel(item) }}
+
+                                            <ng-container *ngIf="item.oldQuantity != null && item.newQuantity != null">
+
+                                                {{ getDifference(item) > 0 ? '+' : '' }}
+                                                {{ getDifference(item) | number:'1.0-3' }}
+
+                                            </ng-container>
+
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="remarks-text">
+                                            {{ item.changeType || '-' }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                <tr *ngIf="group.items.length === 0">
+                                    <td colspan="6" class="text-center">
+                                        No ingredient changes found.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div *ngIf="DataGroups.length === 0" class="empty-state">
+                    <mat-icon>history</mat-icon>
+                    <strong>No Recipe Edit History Found</strong>
+                </div>
+
+            </div>
+
+
+            <!-- OTHER RECIPES -->
+            <div *ngIf="OtherDataGroups.length > 0" class="col-lg-6 col-12">
+
+                <div class="history-section-title">
+                    <h3>Others</h3>
+                    <span>{{ otherTotalEdits }} Edits</span>
+                </div>
+
+                <div *ngFor="let group of OtherDataGroups; let i = index" class="edit-group">
+
+                    <!-- Edit Header -->
+                    <div class="edit-group-header">
+
+                        <div class="edit-heading">
+                            <span class="edit-number">Edit #{{ group.editNo }}</span>
+
+                            <strong>
+                                {{ group.editedOn | date:'dd-MMM-yyyy' }}
+                            </strong>
+
+                            <small>
+                                {{ group.editedOn | date:'hh:mm a' }}
+                            </small>
+                        </div>
+
+                        <div class="edit-user">
+                            <span>Edited By: </span>
+                            <span>{{ group.userName || 'Unknown' }}</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Edit Details -->
+                    <div class="table-responsive">
+
+                        <table class="table recipe-log-table">
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product / Ingredient</th>
+                                    <th class="text-end">Previous Qty</th>
+                                    <th class="text-end">Edited Qty</th>
+                                    <th class="text-center">Change</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr *ngFor="let item of group.items; let j = index">
+
+                                    <td>{{ j + 1 }}</td>
+
+                                    <td>
+                                        <div class="product-info">
+                                            <strong>
+                                                {{ item.productTitle || '-' }}
+                                            </strong>
+                                        </div>
+                                    </td>
+
+                                    <td class="text-end quantity">
+                                        {{ item.oldQuantity == null ? '-' : (item.oldQuantity | number:'1.0-3') }}
+                                    </td>
+
+                                    <td class="text-end quantity edited-quantity">
+                                        {{ item.newQuantity == null ? '-' : (item.newQuantity | number:'1.0-3') }}
+                                    </td>
+
+                                    <td class="text-center">
+                                        <span class="change-badge" [ngClass]="getDifferenceClass(item)">
+
+                                            {{ getDifferenceLabel(item) }}
+
+                                            <ng-container *ngIf="item.oldQuantity != null && item.newQuantity != null">
+
+                                                {{ getDifference(item) > 0 ? '+' : '' }}
+                                                {{ getDifference(item) | number:'1.0-3' }}
+
+                                            </ng-container>
+
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="remarks-text">
+                                            {{ item.changeType || '-' }}
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+</div>

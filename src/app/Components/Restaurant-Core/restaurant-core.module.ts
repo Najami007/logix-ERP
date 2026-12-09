@@ -59,6 +59,7 @@ import { CommentCardNewComponent } from './Sales/SaleCommonComponent/comment-car
 import { OrderDashboard2Component } from './order-dashboard2/order-dashboard2.component';
 import { Sale3Component } from './Sales/sale3/sale3.component';
 import { MenuBookComponent } from './CustomerOrdering/menu-book/menu-book.component';
+import { RecipeEditlogComponent } from './recipe/recipe-editlog/recipe-editlog.component';
 
 export const MY_DATE_FORMAT = {
   parse: {
@@ -156,6 +157,7 @@ export const restCore: Route[] = [
     OrderDashboard2Component,
     Sale3Component,
     MenuBookComponent,
+    RecipeEditlogComponent,
 
 
 

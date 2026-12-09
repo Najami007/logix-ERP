@@ -278,8 +278,8 @@
                                                 (keyup)="changeValue(item);getTotal();showImg(item);"
                                                 (click)="rowFocused = index" class="qty{{index}} text-center"
                                                 style="width: 80px;">
-                                                 <!-- <small>({{item.packing}})</small>  -->
-                                                </td>
+                                            <!-- <small>({{item.packing}})</small>  -->
+                                        </td>
 
                                         <td>{{item.avgCostPrice | number:'1.0-2'}}</td>
                                         <!-- <td>{{item.costPrice | number:'1.0-2'}}</td> -->
@@ -452,6 +452,7 @@
 
                                         <mat-icon class="text-danger" *ngIf="crudList.d" matTooltip="Delete"
                                             (click)="delete(item)">delete</mat-icon>
+                                        <mat-icon *ngIf="roleTypeID < 3" matTooltip="History" (click)="openRecipeHistory(item)">history</mat-icon>
                                     </td>
 
                                 </tr>

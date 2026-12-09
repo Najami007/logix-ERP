@@ -11,6 +11,7 @@ import Swal from 'sweetalert2';
 import { MapWHProductComponent } from './map-whproduct/map-whproduct.component';
 import { RecipeDetailComponent } from './recipe-detail/recipe-detail.component';
 import { MatSidenav } from '@angular/material/sidenav';
+import { RecipeEditlogComponent } from './recipe-editlog/recipe-editlog.component';
 
 @Component({
   selector: 'app-recipe',
@@ -109,6 +110,8 @@ export class RecipeComponent implements OnInit {
       (data: any) => { this.productList = data; })
   }
 
+
+   roleTypeID = this.global.getRoleTypeID();
 
   searchRecipe: any = ''
   filterCategoryID: any = 0;
@@ -251,6 +254,7 @@ export class RecipeComponent implements OnInit {
   getAllRecipe() {
     this.http.get(environment.mainApi + this.global.restaurentLink + 'GetAllRecipes').subscribe(
       (Response: any) => {
+        console.log(Response);
         this.RecipeList = Response;
         this.tmpRecipeList = Response;
         this.AdvanceFilter();
@@ -1337,6 +1341,16 @@ export class RecipeComponent implements OnInit {
       width: '80%',
       data: [item, { type: 'Dine In' }]
     }).afterClosed().subscribe()
+  }
+
+
+  openRecipeHistory(item:any){
+    this.dialog.open(RecipeEditlogComponent,{
+      width:'80%',
+      maxHeight:'100%',
+      
+      data:item,
+    }).afterClosed()
   }
 
 }

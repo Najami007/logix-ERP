@@ -153,6 +153,20 @@ export class MiningSaleComponent implements OnInit {
     // this.global.getCustomerList().subscribe((data: any) => { this.parties = data; });
   }
 
+  onPartySelected() {
+    if (!this.model.partyID || this.model.partyID === 0) return;
+
+    const selectedIndex = this.parties.findIndex(
+      (item: any) => item.partyID === this.model.partyID
+    );
+
+    if (selectedIndex > 0) {
+      const selectedParty = this.parties.splice(selectedIndex, 1)[0];
+
+      this.parties.unshift(selectedParty);
+    }
+  }
+
 
   getTransporterList() {
 

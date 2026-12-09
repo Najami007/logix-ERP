@@ -76,7 +76,7 @@
                     </div>
                 </td>
 
-                <td class="text-center ">{{item.quantity |number:'1.0-1'}}</td>
+                <td class="text-center ">{{ hidePriceFlag ? item.quantity : item.quantity |number:'1.0-1'}}</td>
                 <td class="text-center " *ngIf="!hidePriceFlag">{{item.avlQuantity |number:'1.0-1'}}</td>
                 <td class="text-center " *ngIf="!hidePriceFlag">{{item.quantity - item.avlQuantity |number:'1.0-1'}}</td>
 

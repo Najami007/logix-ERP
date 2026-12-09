@@ -184,6 +184,19 @@ export class Voucher2Component implements OnInit {
     )
   }
 
+  onPartySelected() {
+    if (!this.partyID || this.partyID === 0) return;
+
+    const selectedIndex = this.partyList.findIndex(
+      (item: any) => item.partyID === this.partyID
+    );
+
+    if (selectedIndex > 0) {
+      const selectedParty = this.partyList.splice(selectedIndex, 1)[0];
+
+      this.partyList.unshift(selectedParty);
+    }
+  }
 
 
   getProject() {
@@ -312,10 +325,16 @@ export class Voucher2Component implements OnInit {
   ////////////////////////////////////////////////////////////
 
   onCoaChange() {
-    //  this.CoaList[this.CoaList.length].index + 1;
-    var index = this.CoaList.findIndex((e: any) => e.coaID == this.COATitleID);
-    this.CoaList[index].indexNo = this.CoaList[0].indexNo + 1;
-    this.CoaList.sort((a: any, b: any) => b.indexNo - a.indexNo);
+    if (!this.COATitleID || !this.CoaList?.length) return;
+
+    const index = this.CoaList.findIndex(
+      (e: any) => e.coaID == this.COATitleID
+    );
+
+    if (index > 0) {
+      const selectedCoa = this.CoaList.splice(index, 1)[0];
+      this.CoaList.unshift(selectedCoa);
+    }
   }
 
 
@@ -325,13 +344,7 @@ export class Voucher2Component implements OnInit {
 
         this.CoaList = [];
         if (Response.length > 0) {
-          this.CoaList = Response.map((e: any, index: any) => {
-            (e.indexNo = index + 1);
-            return e;
-          })
-
-          this.CoaList.sort((a: any, b: any) => b.indexNo - a.indexNo);
-
+          this.CoaList = Response;
         }
       }
     )
@@ -383,26 +396,26 @@ export class Voucher2Component implements OnInit {
         InvoiceDetail: JSON.stringify(this.VoucherData),
         UserID: this.globalData.getUserID(),
         PartyID: this.partyID,
-        PinCode:''
+        PinCode: ''
       };
 
-      if(this.btnType == 'Update'){
-        this.globalData.openPinCode().subscribe(pin=>{
-          if(pin != ''){
+      if (this.btnType == 'Update') {
+        this.globalData.openPinCode().subscribe(pin => {
+          if (pin != '') {
             PostData.PinCode = pin;
-            this.insert(PostData,'update')
+            this.insert(PostData, 'update')
           }
         })
       }
-      if(this.btnType == 'Save'){
-        this.insert(PostData,'insert')
+      if (this.btnType == 'Save') {
+        this.insert(PostData, 'insert')
       }
 
     }
 
   }
 
-  insert(postData: any,type:any) {
+  insert(postData: any, type: any) {
 
 
     this.app.startLoaderDark();  ///////////// will start the loader

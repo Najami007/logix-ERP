@@ -5,13 +5,10 @@ import { GlobalDataModule } from 'src/app/Shared/global-data/global-data.module'
 import { NotificationService } from 'src/app/Shared/service/notification.service';
 import { AppComponent } from 'src/app/app.component';
 import { environment } from 'src/environments/environment.development';
-import { PincodeComponent } from '../../../User/pincode/pincode.component';
 import { Router } from '@angular/router';
 import { Observable, retry } from 'rxjs';
 import Swal from 'sweetalert2';
-import { AdjBillPrintComponent } from '../adj-bill-print/adj-bill-print.component';
 import { AuditInvoicePrintComponent } from './audit-invoice-print/audit-invoice-print.component';
-import { event } from 'jquery';
 import { AddDocumentComponent } from 'src/app/Components/shared-components/add-document/add-document.component';
 
 @Component({
