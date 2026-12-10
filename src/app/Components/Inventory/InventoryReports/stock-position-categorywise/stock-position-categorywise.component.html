@@ -1,0 +1,97 @@
+<div class="body container-fluid">
+
+
+
+    <div class="row justify-content-center pt-2">
+
+        <div class="col-md-3">
+            <mat-form-field class="w-100 matSmall">
+                <mat-label>Report</mat-label>
+                <mat-select [(ngModel)]="rptType" name="rptType">
+
+                    <mat-option *ngFor="let item of rptTypeList" [value]="item.type">{{item.type}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+        </div>
+
+        <div class="col-md-4 d-flex flex-wrap" *ngIf="crudList.r">
+
+            <div class="col-md-4 pe-1"><button class="btn-rpt-success w-100" (click)="getReport()">Get
+                    Report</button></div>
+            <div class="col-md-4 pe-1"><button class="btn-rpt-primary w-100" (click)="print()">Print</button></div>
+            <div class="col-md-4"><button class="btn-rpt-export w-100 " (click)="export()">Export</button></div>
+            <!-- <button style="width: 60px;font-size: 20px;" class="btn-rpt-primary" (click)="global.ExportHTMLTabletoExcel('PrintDiv','Summary')"><i class="bi bi-filetype-xlsx"></i></button> -->
+        </div>
+
+    </div>
+
+
+    <div id="PrintDiv">
+
+        <!-------------------------    Top Logo Section -------------------->
+
+        <div class="hide">
+            <div class="text-center  d-flex justify-content-between" *ngFor="let item of companyProfile">
+                <span *ngIf="item.companyLogo1 != '' || item.companyLogo1 !== null">
+                    <img src="{{item.companyLogo1}}" style="color: black;" alt="" srcset="" [height]="item.logo1Height"
+                        [width]="item.logo1Width">
+                </span>
+                <div class="d-flex flex-column">
+                    <span class="companyName">{{item.companyName}}</span>
+                    <span class="rptTitle">Stock Positioning {{tmpRptType}}</span>             
+
+
+                </div>
+                <span *ngIf="item.companyLogo2 != '' || item.companyLogo2 !== null">
+                    <img src="{{item.companyLogo2}}" style="color: black;" alt="" srcset=""
+                        height="{{item.logo2Height}}" width="{{item.logo2Width}}">
+                </span>
+
+
+            </div>
+        </div>
+
+
+
+
+        <table class="table-logix" id="productSummaryTable">
+            <thead>
+                <tr>
+                    <th>S#</th>
+                    <th>Title</th>
+                    <th>Qty</th>
+                    <th>Cost Total</th>
+                    <th>AvgCost Total</th>
+                    <th>Sale Total</th>
+
+
+                </tr>
+
+
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of DataList index as index">
+                    <td>{{index+1}}</td>
+                    <td>{{item.categoryName}}</td>
+                    <td class="text-center">{{item.totalQuantity |number:'1.0-2'}}</td>
+
+                    <td class="text-end ">{{item.totalCostPrice |number:'1.0-0'}}</td>
+                    <td class="text-end ">{{item.totalAvgCostPrice |number:'1.0-0'}}</td>
+                    <td class="text-end ">{{item.totalSalePrice |number:'1.0-0'}}</td>
+
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                    <td class="text-end fw-bold">{{getTotal('c') |number:'1.0-0'}}</td>
+                    <td class="text-end fw-bold"> {{getTotal('ac') |number:'1.0-0'}}</td>
+                    <td class="text-end fw-bold"> {{getTotal('s') |number:'1.0-0'}}</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

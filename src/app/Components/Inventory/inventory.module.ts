@@ -149,6 +149,7 @@ import { MarqueeSaleComponent } from './Sale/marquee-sale/marquee-sale.component
 import { MrqSaleBillPrintComponent } from './Sale/SaleComFiles/mrq-sale-bill-print/mrq-sale-bill-print.component';
 import { VoidSale2Component } from './Sale/void-sale2/void-sale2.component';
 import { PurchaseHistoryPrintComponent } from './Purchases/purchase-history-print/purchase-history-print.component';
+import { StockPositionCategorywiseComponent } from './InventoryReports/stock-position-categorywise/stock-position-categorywise.component';
 
 export const MY_DATE_FORMAT = {
   parse: {
@@ -270,7 +271,8 @@ export const inventoryRoutes: Route[] = [
   { path: 'tokenReport', component: TokenReportComponent, canActivate: [AuthGuard] },
   { path: 'auditReport', component: AuditReportComponent, canActivate: [AuthGuard] },
   { path: 'aiSummary', component: AIStockAnalysisReportComponent, canActivate: [AuthGuard] },
-    { path: 'expiry-report', component: ExpiryItemReportComponent, canActivate: [AuthGuard] },
+  { path: 'expiry-report', component: ExpiryItemReportComponent, canActivate: [AuthGuard] },
+  { path: 'stockpositioncategorywise', component: StockPositionCategorywiseComponent, canActivate: [AuthGuard] },
 
 
 
@@ -403,7 +405,8 @@ export const inventoryRoutes: Route[] = [
     MrqSaleBillPrintComponent,
     VoidSale2Component,
     PurchaseHistoryPrintComponent,
-    
+    StockPositionCategorywiseComponent,
+
 
 
 
