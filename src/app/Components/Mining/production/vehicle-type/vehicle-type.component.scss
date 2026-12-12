@@ -1,0 +1,144 @@
+:host {
+  display: block;
+  padding: 16px;
+  background: #f5f6fa;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  color: #1c1c1c;
+}
+
+/* ---------- Card with yellow top border ---------- */
+.card {
+  background: #fff;
+  border: 1px solid #e3e5ec;
+  border-top: 6px solid #f0b400;
+}
+
+.card-header {
+  padding: 14px 30px;
+  border-bottom: 1px solid #e3e5ec;
+
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+  }
+}
+
+.card-body {
+  padding: 10px 10px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 30px;
+  padding: 0 10px;
+
+  .span-3 {
+    grid-column: 1 / -1;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 12px 30px;
+  background: #f4f5f8;
+  border-top: 1px solid #e3e5ec;
+
+  button {
+    min-width: 80px;
+    height: 44px;
+    letter-spacing: 1px;
+  }
+
+  button[color="primary"] {
+    background: #3f51b5;
+    color: #fff;
+  }
+}
+
+/* ---------- Search bar ---------- */
+.search-bar {
+  margin-top: 16px;
+  background: #f4f5f8;
+  border: 1px solid #c9ccd6;
+  border-bottom: 0;
+
+  input {
+    width: 100%;
+    padding: 14px 20px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px #3f51b5;
+    }
+  }
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #f5f6fa;
+}
+
+th {
+  background: #05052e;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  height: 52px;
+  padding: 0 8px;
+  border: 1px solid #fff;
+}
+
+td {
+  border: 1px solid #1c1c1c;
+  height: 62px;
+  vertical-align: top;
+  padding: 4px 6px;
+}
+
+.c-index {
+  width: 48px;
+  text-align: center;
+}
+
+.num {
+  text-align: right;
+}
+
+.c-actions {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  .edit { color: #1e8e4f; }
+  .delete { color: #e0334c; }
+}
+
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: #6a7077;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

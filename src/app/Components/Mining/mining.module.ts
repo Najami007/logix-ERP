@@ -33,6 +33,7 @@ import { CustomerVehicleComponent } from './production/customer-vehicle/customer
 import { AddCustomerVehicleComponent } from './production/customer-vehicle/add-customer-vehicle/add-customer-vehicle.component';
 import { CustomerVehicleReportComponent } from './production/customer-vehicle-report/customer-vehicle-report.component';
 import { MiningProductionComponent } from './production/mining-production/mining-production.component';
+import { VehicleTypeComponent } from './production/vehicle-type/vehicle-type.component';
 
 
 
@@ -63,6 +64,7 @@ export const miningRoutes: Route[] = [
   { path: 'minecustomersalerpt', component: MiningCustomerSaleReportComponent, data: { title: 'Sale Report Customer' }, canActivate: [AuthGuard] },
   { path: 'minetransportersalerpt', component: MiningTransporterSaleReportComponent, data: { title: 'Sale Report Transporter' }, canActivate: [AuthGuard] },
   { path: 'miningproduction', component: MiningProductionComponent, data: { title: 'Mining Production' }, canActivate: [AuthGuard] },
+  { path: 'vehicleType', component: VehicleTypeComponent, data: { title: 'Vehicle Type' }, canActivate: [AuthGuard] },
 
 
   { path: '**', redirectTo: 'home', pathMatch: 'full' }
@@ -95,7 +97,8 @@ export const miningRoutes: Route[] = [
     CustomerVehicleComponent,
     AddCustomerVehicleComponent,
     CustomerVehicleReportComponent,
-    MiningProductionComponent
+    MiningProductionComponent,
+    VehicleTypeComponent
   ],
   imports: [
     CommonModule,

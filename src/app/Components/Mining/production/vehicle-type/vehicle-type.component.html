@@ -1,0 +1,82 @@
+<div class="card">
+  <div class="card-header">
+    <h1>{{ editingId === null ? 'Add Vehicle Type' : 'Edit Vehicle Type' }}</h1>
+  </div>
+
+  <div class="card-body">
+    <div class="grid">
+      <mat-form-field appearance="outline" class="matSmall">
+        <mat-label>Vehicle Type Title</mat-label>
+        <input matInput [(ngModel)]="model.VehicleTypeTitle" maxlength="100" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="matSmall"> 
+        <mat-label>Royalty</mat-label>
+        <input matInput type="number" min="0" [(ngModel)]="model.Royalty" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="matSmall">
+        <mat-label>Lease</mat-label>
+        <input matInput type="number" min="0" [(ngModel)]="model.Lease" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="matSmall">
+        <mat-label>Excise</mat-label>
+        <input matInput type="number" min="0" [(ngModel)]="model.Excise" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="span-3 matSmall">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="3" [(ngModel)]="model.VtDesc" maxlength="250"></textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <button mat-stroked-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-flat-button color="primary" type="button" [disabled]="saving" (click)="save()">
+      {{ editingId === null ? 'Save' : 'Update' }}
+    </button>
+  </div>
+</div>
+
+<div class="search-bar">
+  <input type="text" placeholder="Search" [value]="filter" (input)="filter = $any($event.target).value">
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="c-index">#</th>
+        <th>Vehicle Type</th>
+        <th>Royalty</th>
+        <th>Lease</th>
+        <th>Excise</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of filtered; let i = index; trackBy: trackById">
+        <td class="c-index">{{ i + 1 }}</td>
+        <td>{{ row.VehicleTypeTitle }}</td>
+        <td class="num">{{ row.Royalty }}</td>
+        <td class="num">{{ row.Lease }}</td>
+        <td class="num">{{ row.Excise }}</td>
+        <td>{{ row.VtDesc || '-' }}</td>
+        <td class="c-actions">
+          <button mat-icon-button type="button" class="edit" aria-label="Edit" (click)="edit(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button type="button" class="delete" aria-label="Delete" (click)="remove(row)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td class="empty" colspan="7">No vehicle types found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
