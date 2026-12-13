@@ -101,6 +101,7 @@ export class PrintMinigBillComponent {
   myRoyaltyCharges = 0;
   myLeaseCharges = 0;
   myExciseCharges = 0;
+  myVehicleType = '';
 
   printDataList: any = [];
 
@@ -146,6 +147,7 @@ export class PrintMinigBillComponent {
             this.myRoyaltyCharges = Response[0].royaltyCharges;
             this.myLeaseCharges = Response[0].leaseCharges;
             this.myExciseCharges = Response[0].exciseCharges;
+            this.myVehicleType = Response[0].vehicleTypeTitle;
 
           })
 

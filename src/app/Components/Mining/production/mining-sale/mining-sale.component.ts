@@ -26,7 +26,7 @@ export interface SaleInvoice {
   partyID: number | null;
   vehicleDetail: string;
   cusVehID: number;
-
+  vehicleTypeID:number;
   remarks: string;
   deliveryDate: any;
   deliverTo: string;
@@ -64,6 +64,7 @@ export class MiningSaleComponent implements OnInit {
     this.getBankList();
     this.getSavedInvoices();
     this.getCustomerVehicleList();
+    this.getVehicleType();
 
     this.getConstantValues();
 
@@ -111,6 +112,30 @@ export class MiningSaleComponent implements OnInit {
     var selectedVehicle = this.customerVehicleList.filter((e: any) => e.cusVehID == this.model.cusVehID)[0];
     this.tmpVehCapacity = selectedVehicle.cusVehCapacity;
     this.model.vehicleDetail = `${selectedVehicle.cusVehName} ${selectedVehicle.cusVehNo}`;
+  }
+
+  onVehicleTypeChange(){
+    var selectedType = this.vehicleTypeList.filter((e:any)=> e.vehicleTypeID == this.model.vehicleTypeID);
+    if(selectedType.length > 0){
+      var t = selectedType[0];
+      this.model.royaltyCharges =t.royalty;
+      this.model.leaseCharges = t.lease;
+      this.model.exciseCharges = t.excise;
+    }
+  }
+
+  vehicleTypeList:any = [];
+  vehicleTypeID:any = 0;
+  getVehicleType(){
+     this.http.get<any>(`${environment.mainApi+this.global.miningLink}GetVehicleType`).subscribe({
+      next: (Response) => {
+        this.vehicleTypeList = Response;
+      },
+      error: (e) => {
+        this.msg.WarnNotify(e.error.msg);
+        console.log(e);
+      }
+    });
   }
 
 
@@ -231,7 +256,7 @@ export class MiningSaleComponent implements OnInit {
       partyID: 0,
       vehicleDetail: '',
       cusVehID: 0,
-
+      vehicleTypeID:0,
       remarks: '',
       deliveryDate: this.today(),
       deliverTo: '',
@@ -277,8 +302,8 @@ export class MiningSaleComponent implements OnInit {
 
   addItem(item: any): void {
 
-    if (this.model.cusVehID == 0) {
-      this.msg.WarnNotify('Select Vehicle First');
+    if (this.model.cusVehID == 0 && this.model.vehicleTypeID == 0) {
+      this.msg.WarnNotify('Select Vehicle / Vehicle Type');
       return;
     }
 
@@ -623,12 +648,14 @@ export class MiningSaleComponent implements OnInit {
   edit(item: any): void {
     // this.editIndex = this.invoices.indexOf(inv);
     // this.model = JSON.parse(JSON.stringify(inv));
+    console.log(item);
     this.model = {
       invoiceNo: item.invBillNo,
       invoiceDate: new Date(item.invDate),
       partyID: item.partyID,
       vehicleDetail: item.vehicleDetail,
       cusVehID: item.cusVehID,
+      vehicleTypeID:item.vehicleTypeID,
       remarks: item.remarks,
       deliveryDate: new Date(item.deliveryDate),
       deliverTo: item.deliverTo,
@@ -652,6 +679,7 @@ export class MiningSaleComponent implements OnInit {
     this.getBillDetail(item.invBillNo).subscribe(
       {
         next: (Response: any) => {
+          console.log(Response);
           if (Response.length > 0) {
             this.model.bankAmount = Response[0].bankCash;
             this.model.bankCoaID = Response[0].coaID;

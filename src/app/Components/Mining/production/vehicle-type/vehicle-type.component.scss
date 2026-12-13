@@ -85,51 +85,12 @@ mat-form-field {
   }
 }
 
-/* ---------- Table ---------- */
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #f5f6fa;
-}
-
-th {
-  background: #05052e;
-  color: #fff;
-  font-weight: 700;
-  text-align: center;
-  height: 52px;
-  padding: 0 8px;
-  border: 1px solid #fff;
-}
-
-td {
-  border: 1px solid #1c1c1c;
-  height: 62px;
-  vertical-align: top;
-  padding: 4px 6px;
-}
-
-.c-index {
-  width: 48px;
-  text-align: center;
-}
 
 .num {
   text-align: right;
 }
 
-.c-actions {
-  text-align: center;
-  vertical-align: middle;
-  white-space: nowrap;
 
-  .edit { color: #1e8e4f; }
-  .delete { color: #e0334c; }
-}
 
 .empty {
   text-align: center;

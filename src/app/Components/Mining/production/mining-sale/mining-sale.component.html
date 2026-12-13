@@ -40,7 +40,8 @@
 
                             <mat-form-field appearance="outline" class="matSmall">
                                 <mat-label>Party</mat-label>
-                                <mat-select name="partyID" [(ngModel)]="model.partyID" required (selectionChange)="onPartySelected()">
+                                <mat-select name="partyID" [(ngModel)]="model.partyID" required
+                                    (selectionChange)="onPartySelected()">
                                     <mat-option><ngx-mat-select-search #customerSearch [placeholderLabel]="'Search...'"
                                             [noEntriesFoundLabel]="'Not found'"></ngx-mat-select-search></mat-option>
                                     <mat-option [value]="0">Cash Customer</mat-option>
@@ -55,12 +56,27 @@
                             </mat-form-field> -->
 
                             <mat-form-field appearance="outline" class="w-100 matSmall">
+                                <mat-label>Vehicle Type</mat-label>
+                                <mat-select [(ngModel)]="model.vehicleTypeID" name="VehicleType" (selectionChange)="onVehicleTypeChange()">
+                                    <mat-option><ngx-mat-select-search #vehicleTypeSearch
+                                            [placeholderLabel]="'Search...'" [noEntriesFoundLabel]="'Not found'"
+                                            name="search"></ngx-mat-select-search></mat-option>
+                                    <mat-option [value]="0">None</mat-option>
+
+                                    <mat-option *ngFor="let item of vehicleTypeList | filter:vehicleTypeSearch.value"
+                                        [value]="item.vehicleTypeID">{{item.vehicleTypeTitle}} </mat-option>
+
+                                </mat-select>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 matSmall">
                                 <mat-label>Vehicle</mat-label>
                                 <mat-select [(ngModel)]="model.cusVehID" [disabled]="model.productDetail.length > 0"
                                     #customerVehicle name="Vehicle" (selectionChange)="onVehicleSelection()">
                                     <mat-option><ngx-mat-select-search #customerVehicleSearch
                                             [placeholderLabel]="'Search...'" [noEntriesFoundLabel]="'Not found'"
                                             name="search"></ngx-mat-select-search></mat-option>
+                                    <mat-option [value]="0">None</mat-option>
                                     <mat-option
                                         *ngFor="let item of customerVehicleList | filter:customerVehicleSearch.value"
                                         [value]="item.cusVehID">{{item.cusVehName}} <small
@@ -71,10 +87,7 @@
                                     matSuffix>add</mat-icon>
                             </mat-form-field>
 
-                            <mat-form-field appearance="outline" class="matSmall">
-                                <mat-label>Remarks</mat-label>
-                                <input matInput name="remarks" [(ngModel)]="model.remarks" />
-                            </mat-form-field>
+
                         </div>
 
                         <div class="grid">
@@ -125,6 +138,11 @@
                                 <input [disabled]="model.transportPartyID == 0" matInput type="number" min="0"
                                     name="labourCharges" (keyup)="onPaymentTypeChange()"
                                     (keydown)="global.handleNumKeys($event)" [(ngModel)]="model.labourCharges" />
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="matSmall">
+                                <mat-label>Remarks</mat-label>
+                                <input matInput name="remarks" [(ngModel)]="model.remarks" />
                             </mat-form-field>
 
 

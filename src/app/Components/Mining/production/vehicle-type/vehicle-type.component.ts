@@ -21,7 +21,7 @@ export class VehicleTypeComponent implements OnInit {
   API = `${environment.mainApi + this.global.miningLink}`;
 
   /** Replace with the logged-in user's id from your auth/session service. */
-  userId = 1;
+  userId = this.global.getUserID();
 
   editingId: number | null = null;
   saving = false;
@@ -46,11 +46,14 @@ export class VehicleTypeComponent implements OnInit {
   }
 
   load() {
-    this.http.get<any>(`${this.API}/GetVehicleType`).subscribe({
+    this.http.get<any>(`${this.API}GetVehicleType`).subscribe({
       next: (res) => {
         this.items = Array.isArray(res) ? res : (res?.data ?? res?.result ?? []);
       },
-      error: (e) => this.msg.WarnNotify('Could not load vehicle types')
+      error: (e) => {
+        this.msg.WarnNotify('Could not load vehicle types');
+        console.log(e);
+      }
     });
   }
 
@@ -70,11 +73,13 @@ export class VehicleTypeComponent implements OnInit {
     if (this.editingId === null) {
       console.log(body);
       this.saving = true;
-      this.http.post(`${this.API}/InsertVehicleType`, body).subscribe({
-        next: () => this.done('Vehicle type added'),
+      this.http.post(`${this.API}InsertVehicleType`, body).subscribe({
+        next: (Response:any) => {
+          this.done(Response.msg);
+        },
         error: (e) => {
-          this.msg.WarnNotify('Could not add:');
-          console.log(Error);
+          this.msg.WarnNotify(e.error.msg);
+          console.log(e);
         }
       });
       return;
@@ -85,21 +90,26 @@ export class VehicleTypeComponent implements OnInit {
     this.askPin().subscribe((pin) => {
       if (!pin) return;
       this.saving = true;
-      this.http.post(`${this.API}/UpdateVehicleType`, { VehicleTypeID: id, ...body, PinCode: pin }).subscribe({
-        next: () => this.done('Vehicle type updated'),
-        error: (e) => this.msg.WarnNotify('Could not update')
+      this.http.post(`${this.API}UpdateVehicleType`, { VehicleTypeID: id, ...body, PinCode: pin }).subscribe({
+        next: (Response:any) => {
+          this.done(Response.msg);
+        },
+        error: (e) => {
+          console.log(e);
+          this.msg.WarnNotify(e.error.msg);
+        }
       });
     });
   }
 
   edit(row: any) {
-    this.editingId = row.VehicleTypeID;
+    this.editingId = row.vehicleTypeID;
     this.model = {
-      VehicleTypeTitle: row.VehicleTypeTitle,
-      Royalty: row.Royalty,
-      Lease: row.Lease,
-      Excise: row.Excise,
-      VtDesc: row.VtDesc ?? ''
+      VehicleTypeTitle: row.vehicleTypeTitle,
+      Royalty: row.royalty,
+      Lease: row.lease,
+      Excise: row.excise,
+      VtDesc: row.vtDesc ?? ''
     };
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -108,14 +118,18 @@ export class VehicleTypeComponent implements OnInit {
     this.askPin().subscribe((pin) => {
       if (!pin) return;
       this.http
-        .post(`${this.API}/DeleteVehicleType`, { VehicleTypeID: row.VehicleTypeID, UserID: this.userId, PinCode: pin })
+        .post(`${this.API}DeleteVehicleType`, { VehicleTypeID: row.vehicleTypeID, UserID: this.userId, PinCode: pin })
         .subscribe({
-          next: () => {
+          next: (Response:any) => {
             if (this.editingId === row.VehicleTypeID) this.cancel();
-            this.msg.SuccessNotify('Vehicle type deleted');
+            this.msg.SuccessNotify(Response.msg);
             this.load();
           },
-          error: (e) => this.msg.WarnNotify('Could not delete')
+          error: (e) => {
+            console.log(e);
+            this.msg.WarnNotify(e.error.msg);
+            
+          }
         });
     });
   }

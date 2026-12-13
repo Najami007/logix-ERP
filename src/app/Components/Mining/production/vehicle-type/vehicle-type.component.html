@@ -44,34 +44,30 @@
   <input type="text" placeholder="Search" [value]="filter" (input)="filter = $any($event.target).value">
 </div>
 
-<div class="table-wrap">
-  <table>
+<div >
+  <table class="table table-hover table-logix">
     <thead>
       <tr>
-        <th class="c-index">#</th>
+        <th>#</th>
         <th>Vehicle Type</th>
         <th>Royalty</th>
         <th>Lease</th>
         <th>Excise</th>
         <th>Description</th>
-        <th>Actions</th>
+        <th >Actions</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let row of filtered; let i = index; trackBy: trackById">
-        <td class="c-index">{{ i + 1 }}</td>
-        <td>{{ row.VehicleTypeTitle }}</td>
-        <td class="num">{{ row.Royalty }}</td>
-        <td class="num">{{ row.Lease }}</td>
-        <td class="num">{{ row.Excise }}</td>
-        <td>{{ row.VtDesc || '-' }}</td>
-        <td class="c-actions">
-          <button mat-icon-button type="button" class="edit" aria-label="Edit" (click)="edit(row)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button mat-icon-button type="button" class="delete" aria-label="Delete" (click)="remove(row)">
-            <mat-icon>delete</mat-icon>
-          </button>
+        <td >{{ i + 1 }}</td>
+        <td>{{ row.vehicleTypeTitle }}</td>
+        <td class="num">{{ row.royalty }}</td>
+        <td class="num">{{ row.lease }}</td>
+        <td class="num">{{ row.excise }}</td>
+        <td>{{ row.vtDesc || '-' }}</td>
+        <td class="cursorPointer text-center">
+            <mat-icon  class="text-success " (click)="edit(row)">edit</mat-icon>
+            <mat-icon  class="text-danger" (click)="remove(row)">delete</mat-icon>
         </td>
       </tr>
       <tr *ngIf="filtered.length === 0">
