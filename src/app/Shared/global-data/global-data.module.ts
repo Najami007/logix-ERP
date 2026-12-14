@@ -841,72 +841,141 @@ export class GlobalDataModule implements OnInit {
   //////////////////////////print Funciton /////////////////////////////////
 
 
-  printData(printSection: string) {
+printData(printSection: string) {
 
-    if (this.TabletPrintFeature) {
-      this.printSeperateWindow(printSection);
-      return;
-    }
+  if (this.TabletPrintFeature) {
+    this.printSeperateWindow(printSection);
+    return;
+  }
 
-    var contents = $(printSection).html();
+  const element = $(printSection);
 
-    var frame1: any = $('<iframe />');
-    frame1[0].name = 'frame1';
-    frame1.css({ position: 'absolute', top: '-1000000px' });
-    $('body').append(frame1);
-    var frameDoc = frame1[0].contentWindow
-      ? frame1[0].contentWindow
-      : frame1[0].contentDocument.document
-        ? frame1[0].contentDocument.document
-        : frame1[0].contentDocument;
-    frameDoc.document.open();
+  if (!element.length) {
+    console.error('Print element not found:', printSection);
+    return;
+  }
 
-    //<style type="text/css" media="print">/*@page { size: landscape; }*/</style>
-    // <link rel="stylesheet" href="../../assets/style/bootstrap.min.css.map" type="text/css" />
-    //<link rel="stylesheet" href="../css/bootstrap.css" type="text/css"  media="print"/>
+  const contents = element.html();
 
-    frameDoc.document.write(`
+  const frame1: any = $('<iframe />');
+
+  frame1.css({
+    position: 'absolute',
+    width: '0',
+    height: '0',
+    border: '0',
+    top: '-10000px'
+  });
+
+  $('body').append(frame1);
+
+  const frameWindow = frame1[0].contentWindow;
+  const frameDocument = frameWindow.document;
+
+  frameDocument.open();
+
+  frameDocument.write(`
+    <!DOCTYPE html>
     <html>
       <head>
-       
-      <link rel="stylesheet" href="../../assets/style/ownStyle.css" type="text/css" media="print"/>
-      <link rel="stylesheet" href="../../assets/style/bootstrap.min.css" type="text/css" media="print"/>
- 
+        <title>Print</title>
+        <link rel="stylesheet" href="../../assets/style/ownStyle.css" />
+        <link rel="stylesheet" href="../../assets/style/bootstrap.min.css" />
+
+        <style>
+          body {
+            margin: 0;
+            padding: 0;
+          }
+        </style>
       </head>
       <body>
         ${contents}
-       
       </body>
     </html>
   `);
-    // frameDoc.document.write(
 
-    //   '<link rel="stylesheet" href="../../assets/style/ownStyle.css" type="text/css" media="print"/>'
-    //   + '<link rel="stylesheet" href="../../assets/style/bootstrap.min.css" type="text/css" media="print"/>'
-    //   //+'<style type="text/css" media="print">/*@page { size: landscape; }*/</style>'
-    //   // '<link rel="stylesheet" href="../../assets/style/bootstrap.min.css.map" type="text/css" />'+
+  frameDocument.close();
 
-    //   // '<link rel="stylesheet" href="../css/bootstrap.css" type="text/css"  media="print"/>'
-    // );
+  frameWindow.onload = () => {
+    setTimeout(() => {
+      frameWindow.focus();
+      frameWindow.print();
 
-    // frameDoc.document.write('</head><body>');
-
-    // //Append the DIV contents.
-    // frameDoc.document.write(contents);
-    // frameDoc.document.write('</body></html>');
-
-    frameDoc.document.close();
-
-    setTimeout(function () {
-      window.frames[0].focus();
-      window.frames[0].print();
-
-      frame1.remove();
-    }, 500);
+      setTimeout(() => {
+        frame1.remove();
+      }, 1000);
+    }, 300);
+  };
+}
 
 
+  // printData(printSection: string) {
 
-  }
+  //   if (this.TabletPrintFeature) {
+  //     this.printSeperateWindow(printSection);
+  //     return;
+  //   }
+
+  //   var contents = $(printSection).html();
+
+  //   var frame1: any = $('<iframe />');
+  //   frame1[0].name = 'frame1';
+  //   frame1.css({ position: 'absolute', top: '-1000000px' });
+  //   $('body').append(frame1);
+  //   var frameDoc = frame1[0].contentWindow
+  //     ? frame1[0].contentWindow
+  //     : frame1[0].contentDocument.document
+  //       ? frame1[0].contentDocument.document
+  //       : frame1[0].contentDocument;
+  //   frameDoc.document.open();
+
+  //   //<style type="text/css" media="print">/*@page { size: landscape; }*/</style>
+  //   // <link rel="stylesheet" href="../../assets/style/bootstrap.min.css.map" type="text/css" />
+  //   //<link rel="stylesheet" href="../css/bootstrap.css" type="text/css"  media="print"/>
+
+  //   frameDoc.document.write(`
+  //   <html>
+  //     <head>
+       
+  //     <link rel="stylesheet" href="../../assets/style/ownStyle.css" type="text/css" media="print"/>
+  //     <link rel="stylesheet" href="../../assets/style/bootstrap.min.css" type="text/css" media="print"/>
+ 
+  //     </head>
+  //     <body>
+  //       ${contents}
+       
+  //     </body>
+  //   </html>
+  // `);
+  //   // frameDoc.document.write(
+
+  //   //   '<link rel="stylesheet" href="../../assets/style/ownStyle.css" type="text/css" media="print"/>'
+  //   //   + '<link rel="stylesheet" href="../../assets/style/bootstrap.min.css" type="text/css" media="print"/>'
+  //   //   //+'<style type="text/css" media="print">/*@page { size: landscape; }*/</style>'
+  //   //   // '<link rel="stylesheet" href="../../assets/style/bootstrap.min.css.map" type="text/css" />'+
+
+  //   //   // '<link rel="stylesheet" href="../css/bootstrap.css" type="text/css"  media="print"/>'
+  //   // );
+
+  //   // frameDoc.document.write('</head><body>');
+
+  //   // //Append the DIV contents.
+  //   // frameDoc.document.write(contents);
+  //   // frameDoc.document.write('</body></html>');
+
+  //   frameDoc.document.close();
+
+  //   setTimeout(function () {
+  //     window.frames[0].focus();
+  //     window.frames[0].print();
+
+  //     frame1.remove();
+  //   }, 500);
+
+
+
+  // }
 
   printSeperateWindow(printSection: string) {
     const contents = $(printSection).html();

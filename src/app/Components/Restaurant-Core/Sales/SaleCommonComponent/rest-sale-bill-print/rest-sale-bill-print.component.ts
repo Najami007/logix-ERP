@@ -120,6 +120,74 @@ export class RestSaleBillPrintComponent {
   myBuzzerNo = 0;
 
 
+  HOldandPrint(orderType: any, invoiceNo: any) {
+
+    this.EmptyBill();
+
+    this.type = 'hold';
+    this.myOrderType = orderType;
+    this.myInvoiceNo = invoiceNo;
+    this.myDuplicateFlag = false;
+
+    this.http.get(
+      environment.mainApi +
+      this.global.restaurentLink +
+      'GetHoldedBillDetail?BillNo=' + invoiceNo
+    ).subscribe({
+
+      next: (Response: any) => {
+
+        if (!Response || Response.length === 0) {
+          console.error('No hold bill found');
+          return;
+        }
+
+        this.myPrintData = Response;
+
+        const bill = Response[0];
+
+        this.mytableNo = bill.tableTitle;
+        this.myCounterName = bill.entryUser;
+        this.myInvTime = bill.createdOn;
+        this.myInvDate = bill.invDate;
+        this.myOtherCharges = Number(bill.otherCharges) || 0;
+        this.myRemarks = bill.remarks || '';
+        this.myOrderNo = bill.orderNo;
+        this.myBookerName = bill.bookerName;
+        this.myInvType = bill.invType;
+
+        this.myGstAmount = 0;
+        this.myGstValue = 0;
+        this.myGst = 0;
+        this.myFbrInvoiceNo = '';
+        this.myFbrStatus = false;
+
+        this.mySubTotal = Response.reduce(
+          (total: number, e: any) =>
+            total + (Number(e.salePrice) || 0) * (Number(e.quantity) || 0),
+          0
+        );
+
+        setTimeout(() => {
+          const selector = this.gstFeature
+            ? '#printGSTRestBill'
+            : '#printRestBill';
+
+          this.global.printData(selector);
+
+          // Don't reset type here.
+        }, 500);
+
+      },
+
+      error: (error: any) => {
+        console.error('Hold bill error:', error);
+      }
+
+    });
+  }
+
+
   printBill(invNo: any) {
     this.EmptyBill();
     this.myDuplicateFlag = false;
@@ -180,52 +248,6 @@ export class RestSaleBillPrintComponent {
   }
 
 
-  HOldandPrint(orderType: any, invoiceNo: any) {
-    this.EmptyBill();
-    this.type = 'hold';
-    this.myOrderType = orderType;
-    this.myInvoiceNo = invoiceNo;
-    this.http.get(environment.mainApi + this.global.restaurentLink + 'GetHoldedBillDetail?BillNo=' + invoiceNo).subscribe(
-      (Response: any) => {
-        this.myPrintData = Response;
-
-        this.mytableNo = Response[0].tableTitle;
-        this.myCounterName = Response[0].entryUser;
-        this.myInvTime = Response[0].createdOn;
-        this.myInvDate = Response[0].invDate;
-        // this.myOrderType = Response[0].orderType;
-        this.myOtherCharges = Response[0].otherCharges;
-        this.myRemarks = Response[0].remarks;
-        this.myOrderNo = Response[0].orderNo;
-        this.myBookerName = Response[0].bookerName;
-        this.myInvType = Response[0].invType;
-        this.myGstAmount = 0;
-        this.myGstValue = 0;
-        this.myFbrInvoiceNo = '';
-        this.myFbrStatus = false;
-
-        this.mySubTotal = 0;
-        Response.forEach((e: any) => {
-          this.mySubTotal += e.salePrice * e.quantity;
-        });
-
-        setTimeout(() => {
-          if (this.gstFeature) {
-            this.global.printData('#printGSTRestBill');
-          }
-          if (!this.gstFeature) {
-            this.global.printData('#printRestBill');
-          }
-
-          this.type = '';
-        }, 200);
-
-      })
-
-    this.myDuplicateFlag = false;
-
-
-  }
 
   generateQRCode(): void {
 
@@ -272,6 +294,7 @@ export class RestSaleBillPrintComponent {
     this.myInvDate = '';
     this.myInvTime = '';
     this.myOrderType = '';
+    this.myGst = 0;
     this.mySubTotal = 0;
     this.myNetTotal = 0;
     this.myOtherCharges = 0;
@@ -282,10 +305,22 @@ export class RestSaleBillPrintComponent {
     this.myBank = 0;
     this.myPaymentType = '';
     this.myDuplicateFlag = false;
-    this.myTime;
+    this.myTime = null;
     this.myCounter = '';
+    this.myOrderNo = 0;
+    this.myGstAmount = 0;
+    this.myGstValue = 0;
     this.type = '';
     this.myBookerName = '';
+    this.myFbrStatus = false;
+    this.myFbrCode = '';
+    this.myFbrResponse = '';
+    this.myPOSFee = 0;
+    this.myFbrInvoiceNo = '';
+    this.myPartyName = '';
+    this.myPartyBalance = 0;
+    this.myInvType = '';
+    this.myBuzzerNo = 0;
   }
 
 }

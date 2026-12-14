@@ -44,7 +44,6 @@ export class DashboardMiningComponent implements OnInit {
     var fromDate = this.global.dateFormater(this.fromDate, '');
     var toDate = this.global.dateFormater(this.toDate, '');
     var url = `${environment.mainApi + this.global.miningLink}GetMineDashBoard?fromDate=${fromDate}&toDate=${toDate}`;
-    console.log(url);
     this.http.get(url).subscribe(
       {
         next: (Response: any) => {

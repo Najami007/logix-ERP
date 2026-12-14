@@ -12,7 +12,7 @@ export const environment = {
   icApiUrl: 'http://159.69.174.21:2033/',  //// for Fetching Warehouse Invoices
 
   //mainApi: 'http://192.168.100.37:1000/',
- //  mainApi: 'http://localhost:5000/', 
+  // mainApi: 'http://localhost:5000/', 
    mainApi: 'http://localhost:8060/',         /////////// system own published API
   // mainApi: 'http://localhost:8070/',        
   //mainApi: 'http://10.73.14.19:8060/',    

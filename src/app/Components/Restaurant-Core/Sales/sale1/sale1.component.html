@@ -28,9 +28,9 @@
         </div>
 
         <div>
-            <input matInput id="recSearch" [(ngModel)]="recipeCode" accesskey="f" autocomplete="off" class="w-100 p-1 border"
-                style="height: 40px;" [autofocus]="!tabletPrintFeature" placeholder="Search Recipe (ALT + f)"
-                #recipeSearch (keyup)="searchByCode($event,recipeCode)">
+            <input matInput id="recSearch" [(ngModel)]="recipeCode" accesskey="f" autocomplete="off"
+                class="w-100 p-1 border" style="height: 40px;" [autofocus]="!tabletPrintFeature"
+                placeholder="Search Recipe (ALT + f)" #recipeSearch (keyup)="searchByCode($event,recipeCode)">
 
         </div>
         <br>
@@ -125,7 +125,7 @@
                                     (click)="deleteRow(item,'')">delete</mat-icon>
 
                                 <!-------------- will Open void Qty modal when void button click ------------------->
-                                <mat-icon class="text-danger" (click)="openVoidModal(item)" 
+                                <mat-icon class="text-danger" (click)="openVoidModal(item)"
                                     *ngIf="item.entryType == 'Saved'">indeterminate_check_box</mat-icon>
                             </td>
 
@@ -168,18 +168,21 @@
                         <p class="fw-bold" style="font-size: 12px;">SUB TOTAL</p>
                         <p class="text-center font-digit" style="font-size: 30px;">{{subTotal |number:'1.0-1'}}</p>
                     </div>
-                     <div class="d-flex justify-content-between  w-100" *ngIf="gstFeature">
-                        <p class="fw-bold" style="font-size: 12px;">GST <small *ngIf="GstAmount > 0">({{gstValue|number:'1.0-1'}}%)</small></p>
+                    <div class="d-flex justify-content-between  w-100" *ngIf="gstFeature">
+                        <p class="fw-bold" style="font-size: 12px;">GST <small
+                                *ngIf="GstAmount > 0">({{gstValue|number:'1.0-1'}}%)</small></p>
                         <p class="text-center font-digit" style="font-size: 30px;"> {{GstAmount |number:'1.0-1'}} </p>
                     </div>
                     <div class="d-flex justify-content-between  w-100">
                         <p class="fw-bold" style="font-size: 12px;">NET TOTAL</p>
-                        <p class="text-center font-digit" style="font-size: 30px;">{{netTotal + GstAmount |number:'1.0-1'}}</p>
+                        <p class="text-center font-digit" style="font-size: 30px;">{{netTotal + GstAmount
+                            |number:'1.0-1'}}</p>
                     </div>
                     <div class="d-flex justify-content-between w-100 pt-1 pb-1" *ngIf="buzzerNoFeature">
                         <p class="w-75 fw-bold" style="font-size: 12px;"><u>B</u>uzzer No</p>
-                       
-                        <input  [(ngModel)]="buzzerNo" accesskey="b" id="buzzerNOInput" (click)="onBuzzerClick()" class="w-25 text-end"  (keydown)="this.global.handleNumKeys($event)" />
+
+                        <input [(ngModel)]="buzzerNo" accesskey="b" id="buzzerNOInput" (click)="onBuzzerClick()"
+                            class="w-25 text-end" (keydown)="this.global.handleNumKeys($event)" />
                     </div>
 
                     <mat-form-field class="w-100 matSmall" appearance="outline" *ngIf="!tabletPrintFeature">
@@ -211,7 +214,8 @@
 
 
 
-                    <button *ngIf="RestSimpleSaleFeature" [disabled]="isProcessing" class="m-1 btn btn-success col-lg-5 fs-12px" id="save"
+                    <button *ngIf="RestSimpleSaleFeature" [disabled]="isProcessing"
+                        class="m-1 btn btn-success col-lg-5 fs-12px" id="save"
                         (click)="save('sale',true);paymentType == 'Cash'" accesskey="P"><u>S</u>ave</button>
 
 
@@ -230,8 +234,8 @@
                         *ngIf="holdbtnType == 'rehold' && !RestSimpleSaleFeature" matTooltipPosition="left"
                         matTooltip="ReHold Current Bill" (click)="save('rehold',false)">ReHold</button>
 
-                    <button class="m-1 btn text-white bg-danger col-lg-5 fs-12px" *ngIf="!RestSimpleSaleFeature" [disabled]="disableHoldButton"
-                        matTooltip="Retrieve Hold Bills" matTooltipPosition="right"
+                    <button class="m-1 btn text-white bg-danger col-lg-5 fs-12px" *ngIf="!RestSimpleSaleFeature"
+                        [disabled]="disableHoldButton" matTooltip="Retrieve Hold Bills" matTooltipPosition="right"
                         (click)="global.openBootstrapModal('#retrieveBill',true);getHoldBills();"
                         accesskey="r"><u>R</u>etrieve</button>
 
@@ -247,17 +251,18 @@
                         accesskey="s"><u>S</u>ave</button>
 
 
-                    <button matTooltip="Print  Current Bill" matTooltipPosition="left" mat-raised-button [disabled]="disableHoldButton"
-                        *ngIf="!RestSimpleSaleFeature" class="m-1 text-white btn bg-primary col-lg-5 fs-12px"
-                        (click)="HOldandPrint('rehold')" accesskey="p">H & <u>P</u>rint</button>
+                    <button matTooltip="Print  Current Bill" matTooltipPosition="left" mat-raised-button
+                        [disabled]="disableHoldButton" *ngIf="!RestSimpleSaleFeature"
+                        class="m-1 text-white btn bg-primary col-lg-5 fs-12px" (click)="HOldandPrint('rehold')"
+                        accesskey="p">H & <u>P</u>rint</button>
 
                     <button accesskey="u" matTooltip="Retreiving Saved Bills" matTooltipPosition="right"
                         class="m-1 btn btn-danger  col-lg-5 fs-12px"
                         (click)="global.openBootstrapModal('#SavedBillModal',true);this.getSavedBill() ">D<u>u</u>plicate</button>
 
-                    <button matTooltip="Void Full Bill" matTooltipPosition="left" *ngIf="!RestSimpleSaleFeature" [disabled]="disableHoldButton"
-                        class="m-1 text-white btn bg-info col-lg-5 fs-12px" (click)="voidBill()"
-                        accesskey="v"><u>V</u>oid Bill</button>
+                    <button matTooltip="Void Full Bill" matTooltipPosition="left" *ngIf="!RestSimpleSaleFeature"
+                        [disabled]="disableHoldButton" class="m-1 text-white btn bg-info col-lg-5 fs-12px"
+                        (click)="voidBill()" accesskey="v"><u>V</u>oid Bill</button>
 
                     <button matTooltip="Merge Two Bills" matTooltipPosition="right" *ngIf="!RestSimpleSaleFeature"
                         (click)="global.openBootstrapModal('#mergeBill',true)"
@@ -526,7 +531,7 @@
 
                                 <!-------------- will Open void Qty modal when void button click ------------------->
                                 <mat-icon class="text-danger" *ngIf="item.entryType == 'Saved'"
-                                 (click)="openVoidModal(item)" >indeterminate_check_box</mat-icon>
+                                    (click)="openVoidModal(item)">indeterminate_check_box</mat-icon>
                             </td>
 
                         </tr>
@@ -556,7 +561,6 @@
 
 
 </div>
-
 
 
 
@@ -908,7 +912,7 @@
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="col-lg-6 matSmall">
                         <mat-label>Customer Mobile</mat-label>
-                        <input matInput type="text"  [(ngModel)]="customerMobileno" />
+                        <input matInput type="text" [(ngModel)]="customerMobileno" />
                     </mat-form-field>
 
 
@@ -947,8 +951,8 @@
                         </div>
                         <div class="d-flex justify-content-between text-center mb-2 " *ngIf="gstFeature">
                             <mat-label style="font-size: 25px;">GST:</mat-label>
-                            <span class="fw-bold" >
-                                <small>({{gstValue | number:'1.0-1'}}%)</small> 
+                            <span class="fw-bold">
+                                <small>({{gstValue | number:'1.0-1'}}%)</small>
                                 <b style="font-size: 25px;"> {{GstAmount| number:'1.0-1'}}</b></span>
                         </div>
 
@@ -1148,7 +1152,8 @@
         <div class="modal-content">
             <app-sale-saved-bill (sendToFbrEmitter)="sendToFbr($event)" (changePaymentEmitter)="changePayment($event)"
                 (printDuplicateEmitter)="printDuplicateBill($event)" (billDetailEmitter)="billDetails($event)"
-                (postBillEmitter)="postSaleBill($event)" [savedbillList]="savedbillList" (editSaleBill)="validateEditSale($event)"
+                (postBillEmitter)="postSaleBill($event)" [savedbillList]="savedbillList"
+                (editSaleBill)="validateEditSale($event)"
                 (deleteSaleBill)="validateDeleteBill($event)"></app-sale-saved-bill>
 
             <!-- <div>
@@ -1213,7 +1218,6 @@
 
             <!------------------------------ Design For Bill Pirnt  --------------------->
 
-            <app-rest-sale-bill-print id="print-bill" class="hide"></app-rest-sale-bill-print>
 
 
             <!---------------------------------------------------------------------------------->

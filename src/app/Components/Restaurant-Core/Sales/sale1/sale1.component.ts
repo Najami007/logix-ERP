@@ -25,7 +25,7 @@ import { PaymentMehtodComponent } from 'src/app/Components/Inventory/Sale/SaleCo
 })
 export class Sale1Component implements OnInit {
 
-  @ViewChild(RestSaleBillPrintComponent) billPrint: any;
+  @ViewChild(RestSaleBillPrintComponent) billPrint!: RestSaleBillPrintComponent;
   @ViewChild(RestKotPrintComponent) KotPrint: any;
 
   @HostListener('document:visibilitychange')
@@ -220,6 +220,7 @@ export class Sale1Component implements OnInit {
   holdBillList: any = [];
 
   tableList: any = [];
+  tmpTableDataPrint:any = []
   bookerList: any = [];
   partyList: any = [];
 
@@ -968,7 +969,7 @@ export class Sale1Component implements OnInit {
 
             const orderType = this.orderType;
             const invoiceNo = response.invNo;
-
+            const tableDataList = this.tableData;
             this.reset();
 
 
@@ -981,7 +982,7 @@ export class Sale1Component implements OnInit {
             }
 
             // Print KOT
-            this.printKOT(invoiceNo);
+            this.printKOT(invoiceNo,orderType,tableDataList);
 
             this.msg.SuccessNotify(response.msg);
 
@@ -1145,8 +1146,8 @@ export class Sale1Component implements OnInit {
     this.http.post(environment.mainApi + this.global.restaurentLink + url, postData).subscribe(
       (Response: any) => {
         if (Response.msg == 'Data Saved Successfully' || Response.msg == 'Data Updated Successfully') {
-
-          this.printKOT(Response.invNo); /////// Will Print KOT ////////////////
+          this.tmpTableDataPrint = this.tableData;
+          this.printKOT(Response.invNo,this.orderType,this.tableData); /////// Will Print KOT ////////////////
           this.msg.SuccessNotify(Response.msg);
 
           this.printAfterSave(Response.invNo);
@@ -1180,14 +1181,14 @@ export class Sale1Component implements OnInit {
 
 
 
-  printKOT(invNo: any) {
+  printKOT(invNo: any,orderType:any,RecList:any) {
 
-    if (this.DisableDineInKotPrintFeature && this.orderType == 'Dine In') return;
+    if (this.DisableDineInKotPrintFeature && orderType == 'Dine In') return;
 
 
 
     if ((this.printKotFeature && !this.PrintKotAreawiseFeature) || this.global.getKOTApproval()) {
-      var printData = this.tableData.filter((e: any) => e.entryType == 'New');
+      var printData = RecList.filter((e: any) => e.entryType == 'New');
       if (printData.length > 0) {
         this.KotPrint.printBill(invNo, false, true, printData);
       }
